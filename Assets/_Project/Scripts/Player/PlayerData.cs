@@ -23,6 +23,8 @@ namespace ReaperAndSouls.Player
         [SerializeField, Min(1f)] private float armorScale = 15f;
         [Tooltip("Damage multiplier of a critical hit.")]
         [SerializeField, Min(1f)] private float critMultiplier = 2f;
+        [Tooltip("Fraction of max health restored at the end of each wave (0.3 = 30%).")]
+        [SerializeField, Range(0f, 1f)] private float waveEndHealFraction = 0.3f;
 
         [Header("Weapons")]
         [SerializeField, Range(1, 6)] private int maxWeaponSlots = 6;
@@ -32,6 +34,7 @@ namespace ReaperAndSouls.Player
         public float BaseMoveSpeed => moveSpeed;
         public float ArmorScale => armorScale;
         public float CritMultiplier => critMultiplier;
+        public float WaveEndHealFraction => waveEndHealFraction;
         public int MaxWeaponSlots => maxWeaponSlots;
         public float WeaponOrbitRadius => weaponOrbitRadius;
 

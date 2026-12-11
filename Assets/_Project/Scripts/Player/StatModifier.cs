@@ -13,6 +13,9 @@ namespace ReaperAndSouls.Player
         public StatType Stat => stat;
         public float Value => value;
 
+        /// <summary>Readable text such as "+10% Attack Speed" or "-2 Armor".</summary>
+        public string Describe() => $"{(value >= 0f ? "+" : "")}{value:0.##}{(stat.IsPercent() ? "%" : "")} {stat.DisplayName()}";
+
         public StatModifier(StatType stat, float value)
         {
             this.stat = stat;

@@ -15,12 +15,26 @@ namespace ReaperAndSouls.Core
         public static event Action<int> CurrencyCollected;
         /// <summary>New wallet total.</summary>
         public static event Action<int> CurrencyChanged;
+        /// <summary>Wave number (from 1) and its duration in seconds.</summary>
+        public static event Action<int, float> WaveStarted;
+        /// <summary>Wave number that just ended: souls vanish, wisps fly to the player, the player heals.</summary>
+        public static event Action<int> WaveEnded;
+        /// <summary>Break between waves begins (the shop opens); the argument is the completed wave number.</summary>
+        public static event Action<int> IntermissionStarted;
+        /// <summary>The player leaves the shop; the next wave should start.</summary>
+        public static event Action IntermissionEnded;
+        public static event Action RunWon;
 
         public static void RaisePlayerHealthChanged(float current, float max) => PlayerHealthChanged?.Invoke(current, max);
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
         public static void RaiseSoulCaught(Vector2 position) => SoulCaught?.Invoke(position);
         public static void RaiseCurrencyCollected(int value) => CurrencyCollected?.Invoke(value);
         public static void RaiseCurrencyChanged(int total) => CurrencyChanged?.Invoke(total);
+        public static void RaiseWaveStarted(int wave, float duration) => WaveStarted?.Invoke(wave, duration);
+        public static void RaiseWaveEnded(int wave) => WaveEnded?.Invoke(wave);
+        public static void RaiseIntermissionStarted(int completedWave) => IntermissionStarted?.Invoke(completedWave);
+        public static void RaiseIntermissionEnded() => IntermissionEnded?.Invoke();
+        public static void RaiseRunWon() => RunWon?.Invoke();
 
         // Clears stale subscribers when Domain Reload is disabled in Enter Play Mode settings.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -31,6 +45,11 @@ namespace ReaperAndSouls.Core
             SoulCaught = null;
             CurrencyCollected = null;
             CurrencyChanged = null;
+            WaveStarted = null;
+            WaveEnded = null;
+            IntermissionStarted = null;
+            IntermissionEnded = null;
+            RunWon = null;
         }
     }
 }

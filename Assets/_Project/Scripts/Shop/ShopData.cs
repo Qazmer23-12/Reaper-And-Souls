@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using ReaperAndSouls.Weapons;
+using UnityEngine;
+
+namespace ReaperAndSouls.Shop
+{
+    /// <summary>What the shop sells and all of its price formulas.</summary>
+    [CreateAssetMenu(menuName = "Reaper & Souls/Shop Data", fileName = "ShopData")]
+    public class ShopData : ScriptableObject
+    {
+        [Header("Offers")]
+        [SerializeField, Min(1)] private int offerCount = 4;
+        [SerializeField] private List<ShopItemData> items = new();
+        [SerializeField] private List<WeaponData> weapons = new();
+        [Tooltip("Chance that an offer is a weapon instead of an item.")]
+        [SerializeField, Range(0f, 1f)] private float weaponOfferChance = 0.35f;
+
+        [Header("Prices")]
+        [Tooltip("Price growth per wave: 0.1 = +10% of the base price per wave.")]
+        [SerializeField, Min(0f)] private float priceGrowthPerWave = 0.1f;
+        [Tooltip("Share of the current price returned when selling a weapon.")]
+        [SerializeField, Range(0f, 1f)] private float sellFraction = 0.5f;
+
+        [Header("Reroll")]
+        [SerializeField, Min(0)] private int rerollBaseCost = 2;
+        [SerializeField, Min(0f)] private float rerollCostPerWave = 0.5f;
+        [Tooltip("Extra cost for each reroll in the same shop visit.")]
+        [SerializeField, Min(0)] private int rerollCostIncrease = 1;
+
+        [Header("Healing potion")]
+        [SerializeField, Min(0)] private int potionBasePrice = 5;
+        [SerializeField, Min(0f)] private float potionPricePerWave = 1f;
+        [SerializeField, Range(0f, 1f)] private float potionHealFraction = 0.5f;
+
+        public int OfferCount => offerCount;
+        public float PotionHealFraction => potionHealFraction;
+
+        public int GetPrice(int basePrice, int wave) =>
+            Mathf.RoundToInt(basePrice * (1f + priceGrowthPerWave * (wave - 1)));
+
+        public int GetSellPrice(int basePrice, int wave) => Mathf.RoundToInt(GetPrice(basePrice, wave) * sellFraction);
+
+        public int GetRerollCost(int wave, int rerollsThisVisit) =>
+            Mathf.RoundToInt(rerollBaseCost + rerollCostPerWave * (wave - 1)) + rerollCostIncrease * rerollsThisVisit;
+
+        public int GetPotionPrice(int wave) => Mathf.RoundToInt(potionBasePrice + potionPricePerWave * (wave - 1));
+
+        /// <summary>A new random offer: a level I weapon or an item.</summary>
+        public ShopOffer CreateRandomOffer()
+        {
+            bool weapon = weapons.Count > 0 && (items.Count == 0 || Random.value < weaponOfferChance);
+            return weapon
+                ? new ShopOffer(weapons[Random.Range(0, weapons.Count)], 1)
+                : new ShopOffer(items[Random.Range(0, items.Count)]);
+        }
+    }
+}

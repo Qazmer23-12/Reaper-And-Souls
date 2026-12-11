@@ -36,6 +36,26 @@ namespace ReaperAndSouls.Weapons
             foreach (WeaponData data in startingWeapons) TryAdd(data, 1);
         }
 
+        /// <summary>True if the weapon fits into a free slot or merges with an equal one.</summary>
+        public bool CanAdd(WeaponData data, int level) => HasFreeSlot || Find(data, level) != null && level < WeaponData.MaxLevel;
+
+        /// <summary>
+        /// Adds a weapon; an equal weapon of the same level merges with it into the next level,
+        /// repeatedly (I + I = II, then II + II = III if another II exists).
+        /// </summary>
+        public bool TryAddOrMerge(WeaponData data, int level)
+        {
+            if (!CanAdd(data, level)) return false;
+
+            WeaponBase same;
+            while (level < WeaponData.MaxLevel && (same = Find(data, level)) != null)
+            {
+                Remove(same);
+                level++;
+            }
+            return TryAdd(data, level);
+        }
+
         public bool TryAdd(WeaponData data, int level)
         {
             if (data == null || data.Prefab == null || !HasFreeSlot) return false;
@@ -55,6 +75,8 @@ namespace ReaperAndSouls.Weapons
             ArrangeSlots();
             Changed?.Invoke();
         }
+
+        private WeaponBase Find(WeaponData data, int level) => weapons.Find(w => w.Data == data && w.Level == level);
 
         // Spreads weapons evenly on a circle around the player, starting at the top.
         private void ArrangeSlots()

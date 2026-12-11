@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Throwing Scythe
   icon: {fileID: 0}
   prefab: {fileID: 1277175763882956925, guid: 4dc1b38ee3280dc48b2a5d6aac0eb128, type: 3}
+  basePrice: 12
   damage: 6
   cooldown: 1.2
   range: 6

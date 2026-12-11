@@ -43,9 +43,17 @@ namespace ReaperAndSouls.Enemies
             circle = GetComponent<CircleCollider2D>();
         }
 
-        private void OnEnable() => health.Died += OnDied;
+        private void OnEnable()
+        {
+            health.Died += OnDied;
+            GameEvents.WaveEnded += OnWaveEnded;
+        }
 
-        private void OnDisable() => health.Died -= OnDied;
+        private void OnDisable()
+        {
+            health.Died -= OnDied;
+            GameEvents.WaveEnded -= OnWaveEnded;
+        }
 
         public void Initialize(EnemyData data, float healthMultiplier, float damageMultiplier)
         {
@@ -58,6 +66,8 @@ namespace ReaperAndSouls.Enemies
 
         /// <summary>Removes the soul without drops (e.g. at the end of a wave).</summary>
         public void Despawn() => ObjectPools.Release(this);
+
+        private void OnWaveEnded(int wave) => Despawn();
 
         private void OnDied()
         {

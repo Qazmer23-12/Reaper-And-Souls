@@ -26,6 +26,7 @@ namespace ReaperAndSouls.Player
             health.Changed += OnHealthChanged;
             health.Died += OnDied;
             stats.Changed += OnStatsChanged;
+            GameEvents.WaveEnded += OnWaveEnded;
         }
 
         private void OnDisable()
@@ -33,6 +34,7 @@ namespace ReaperAndSouls.Player
             health.Changed -= OnHealthChanged;
             health.Died -= OnDied;
             stats.Changed -= OnStatsChanged;
+            GameEvents.WaveEnded -= OnWaveEnded;
         }
 
         private void Start() => OnHealthChanged(health.Current, health.Max);
@@ -62,5 +64,7 @@ namespace ReaperAndSouls.Player
         private void OnHealthChanged(float current, float max) => GameEvents.RaisePlayerHealthChanged(current, max);
 
         private void OnDied() => GameEvents.RaisePlayerDied();
+
+        private void OnWaveEnded(int wave) => health.HealFraction(stats.Data.WaveEndHealFraction);
     }
 }

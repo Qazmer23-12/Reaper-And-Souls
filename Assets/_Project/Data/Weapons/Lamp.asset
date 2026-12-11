@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Lamp
   icon: {fileID: 0}
   prefab: {fileID: -5277387144146895067, guid: a6b618c3eac2d884a93cae90d9da58b5, type: 3}
+  basePrice: 16
   damage: 2
   cooldown: 0.5
   range: 2

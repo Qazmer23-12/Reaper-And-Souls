@@ -1,3 +1,4 @@
+using ReaperAndSouls.Core;
 using ReaperAndSouls.Player;
 using UnityEngine;
 
@@ -10,6 +11,12 @@ namespace ReaperAndSouls.Currency
         private PlayerStats stats;
 
         private void Awake() => stats = GetComponent<PlayerStats>();
+
+        private void OnEnable() => GameEvents.WaveEnded += OnWaveEnded;
+
+        private void OnDisable() => GameEvents.WaveEnded -= OnWaveEnded;
+
+        private void OnWaveEnded(int wave) => AttractAll();
 
         private void Update()
         {

@@ -222,7 +222,6 @@ GameObject:
   - component: {fileID: 147926531}
   - component: {fileID: 147926530}
   - component: {fileID: 147926529}
-  - component: {fileID: 147926532}
   m_Layer: 0
   m_Name: Arena
   m_TagString: Untagged
@@ -302,27 +301,6 @@ Transform:
   - {fileID: 26590832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &147926532
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147926528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b08faa869ce842d1bad80a84dc8ca30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.DevTools.TestSoulSpawner
-  arena: {fileID: 147926529}
-  souls:
-  - {fileID: 11400000, guid: 7c102200e2dc4235853ec1c0367e171f, type: 2}
-  - {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}
-  - {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
-  - {fileID: 11400000, guid: ccf6213b992d45d78bcaf762c0970341, type: 2}
-  - {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
-  interval: 1
-  edgeInset: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,7 +567,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 4857364463488335950
+    - rid: 4857364463488335950
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -615,6 +597,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1723604962}
   - component: {fileID: 1723604961}
+  - component: {fileID: 1723604965}
+  - component: {fileID: 1723604964}
+  - component: {fileID: 1723604963}
   m_Layer: 0
   m_Name: GameSystems
   m_TagString: Untagged
@@ -649,6 +634,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1723604963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723604960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5f80c312e3e4a3391241f10ff71f6c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.DevTools.DebugGameGUI
+  shop: {fileID: 1723604964}
+  wallet: {fileID: 1723604961}
+  stats: {fileID: 92148333731727945}
+  weapons: {fileID: 92148333731727940}
+  scale: 1.5
+--- !u!114 &1723604964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723604960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee0d044b06224bb2babe15806b7a1ae6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Shop.ShopManager
+  data: {fileID: 11400000, guid: 26bfbe7502a144629b0b42a79b9180c4, type: 2}
+  wallet: {fileID: 1723604961}
+  playerStats: {fileID: 92148333731727945}
+  playerWeapons: {fileID: 92148333731727940}
+  playerHealth: {fileID: 92148333731727944}
+--- !u!114 &1723604965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723604960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5526c4db0d344028354c91d949e5455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Waves.WaveManager
+  sequence: {fileID: 11400000, guid: 2935f59bf0b948eda19ccf8e961c119a, type: 2}
+  arena: {fileID: 147926529}
+  markerPrefab: {fileID: 5143932424499244114, guid: c398b04b34ab5c64e893b46e8585327f, type: 3}
 --- !u!1001 &92148333731727938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -657,6 +691,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
+      propertyPath: startingWeapons.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
+      propertyPath: 'startingWeapons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
     - target: {fileID: 8072341086137030762, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.01
@@ -711,6 +753,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8072341086137030762, guid: 9feab332c6c35324385d706542f4e577, type: 3}
   m_PrefabInstance: {fileID: 92148333731727938}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &92148333731727940 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
+  m_PrefabInstance: {fileID: 92148333731727938}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bded87d11152a2498e24ecd900af903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Weapons.PlayerWeapons
+--- !u!114 &92148333731727944 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8541628954253284855, guid: 9feab332c6c35324385d706542f4e577, type: 3}
+  m_PrefabInstance: {fileID: 92148333731727938}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52b8b52a0e1f4eba8f02e8dcf040d071, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Core.Health
+--- !u!114 &92148333731727945 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8585878424861103494, guid: 9feab332c6c35324385d706542f4e577, type: 3}
+  m_PrefabInstance: {fileID: 92148333731727938}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e6a1e2283ad484287f8a9712c6583b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Player.PlayerStats
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

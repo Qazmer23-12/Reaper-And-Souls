@@ -15,6 +15,8 @@ namespace ReaperAndSouls.Weapons
         [SerializeField] private string displayName = "Weapon";
         [SerializeField] private Sprite icon;
         [SerializeField] private WeaponBase prefab;
+        [Tooltip("Shop price of level I on wave 1; higher levels cost basePrice x level.")]
+        [SerializeField, Min(0)] private int basePrice = 15;
 
         [Header("Stats (level I)")]
         [SerializeField, Min(0f)] private float damage = 10f;
@@ -53,6 +55,7 @@ namespace ReaperAndSouls.Weapons
         public string DisplayName => displayName;
         public Sprite Icon => icon;
         public WeaponBase Prefab => prefab;
+        public int BasePrice => basePrice;
         public float Range => range;
         public Projectile Projectile => projectile;
         public float ProjectileSpeed => projectileSpeed;
@@ -66,6 +69,9 @@ namespace ReaperAndSouls.Weapons
         public float SlowDuration => slowDuration;
 
         public float GetDamage(int level) => damage * (1f + damageGrowthPerLevel * (level - 1));
+
+        /// <summary>Roman numeral of a level: 1 -> "I".</summary>
+        public static string LevelName(int level) => level switch { 1 => "I", 2 => "II", 3 => "III", 4 => "IV", _ => level.ToString() };
 
         public float GetCooldown(int level) => cooldown * Mathf.Pow(1f - cooldownReductionPerLevel, level - 1);
     }

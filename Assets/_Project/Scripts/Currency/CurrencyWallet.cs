@@ -25,5 +25,11 @@ namespace ReaperAndSouls.Currency
             GameEvents.RaiseCurrencyChanged(Amount);
             return true;
         }
+
+#if UNITY_EDITOR
+        // Editor-only helper, available from the component's context menu in Play Mode.
+        [ContextMenu("Debug/Add 100 Wisps")]
+        private void DebugAdd() => Add(100);
+#endif
     }
 }

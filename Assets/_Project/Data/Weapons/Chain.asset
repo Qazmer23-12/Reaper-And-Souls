@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Chain
   icon: {fileID: 0}
   prefab: {fileID: 7413729933912443895, guid: a236a480240a9bb41b0837ce4b01ea1a, type: 3}
+  basePrice: 14
   damage: 7
   cooldown: 1
   range: 4

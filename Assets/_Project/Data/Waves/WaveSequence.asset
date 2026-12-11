@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a317b5b7dac1407f81dd795ee69875d8, type: 3}
+  m_Name: WaveSequence
+  m_EditorClassIdentifier: 
+  waves:
+  - {fileID: 11400000, guid: 842c4d5718a74d618cd1cfe7a9b9125a, type: 2}
+  - {fileID: 11400000, guid: 152837a1576f44ad9de739972cd71ffe, type: 2}
+  - {fileID: 11400000, guid: 2f161660d5f244ad9f406aa202535aef, type: 2}
+  - {fileID: 11400000, guid: 6eef54cb9082437dbea6bccce1290852, type: 2}
+  - {fileID: 11400000, guid: ace2c5acbcb9489c831f3e7c522eb46e, type: 2}
+  - {fileID: 11400000, guid: b33b16df997d47faa44f4b281d45b128, type: 2}
+  - {fileID: 11400000, guid: e8cfb29a212f4c9d8e2359c32dd59183, type: 2}
+  - {fileID: 11400000, guid: 060a9e771eff44aa8a2331c52c215aa3, type: 2}
+  - {fileID: 11400000, guid: 7d91fdbce1094d1996c5e1d260388d1c, type: 2}
+  - {fileID: 11400000, guid: 16d29bd23edf484694f2928f7ff4aae5, type: 2}
+  - {fileID: 11400000, guid: ba52f92e18d540fa8e9ba7ca0908de21, type: 2}
+  - {fileID: 11400000, guid: a5294e578d4b4883a7ad99762d1291c7, type: 2}
+  - {fileID: 11400000, guid: 1871a8853b4b4a06b6b4eff68bf3cf99, type: 2}
+  - {fileID: 11400000, guid: 5d0e5fb4940d4db09d859323b96f7582, type: 2}
+  - {fileID: 11400000, guid: 2c604657efcd42e28fe60badc80bff74, type: 2}
+  - {fileID: 11400000, guid: 659774355b8142e2b35f51a8c1822397, type: 2}
+  - {fileID: 11400000, guid: e213400d6b06434694f48c49fa1cb5f6, type: 2}
+  - {fileID: 11400000, guid: 1ff81b33eddd4bbb94f8d8038822ff1d, type: 2}
+  - {fileID: 11400000, guid: 824aaf746bf740ceb2e079578bdf58c3, type: 2}
+  - {fileID: 11400000, guid: 0edf4bb1d06b4c7aa590d87dc476348c, type: 2}
+  spawnWarningTime: 1
+  spawnEdgeInset: 1
+  shopDelay: 1.5

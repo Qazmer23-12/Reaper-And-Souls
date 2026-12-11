@@ -25,6 +25,12 @@ namespace ReaperAndSouls.Weapons
         private bool returning;
         private bool flying;
 
+        private void OnEnable() => GameEvents.WaveEnded += OnWaveEnded;
+
+        private void OnDisable() => GameEvents.WaveEnded -= OnWaveEnded;
+
+        private void OnWaveEnded(int wave) => Despawn();
+
         public void Launch(ProjectileLaunch settings)
         {
             launch = settings;

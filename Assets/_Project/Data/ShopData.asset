@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 225218ebac1441349b8baab6ab829e3c, type: 3}
+  m_Name: ShopData
+  m_EditorClassIdentifier: 
+  offerCount: 4
+  items:
+  - {fileID: 11400000, guid: 823dff1555ef40d8805efb1b0efa0a4c, type: 2}
+  - {fileID: 11400000, guid: 36b28a9c9ee04951977e360586665699, type: 2}
+  - {fileID: 11400000, guid: 2fc81267676e4607960db3fb5c2b27dd, type: 2}
+  - {fileID: 11400000, guid: aa4e4516897d42c583432e498e269879, type: 2}
+  - {fileID: 11400000, guid: 741fd85051f84df8be5d9c20a0689913, type: 2}
+  - {fileID: 11400000, guid: 3e827a8ed86c401ba9893d0f45574547, type: 2}
+  - {fileID: 11400000, guid: c1de95b7c68f4bda91090d7b556fae09, type: 2}
+  - {fileID: 11400000, guid: 3eda8a6190b047c98a349c316655b771, type: 2}
+  - {fileID: 11400000, guid: 2e3fbc54877b4a51ad20eea06579b035, type: 2}
+  - {fileID: 11400000, guid: dcce80e1709047a898dfdfe9680df491, type: 2}
+  weapons:
+  - {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
+  - {fileID: 11400000, guid: e1a720de55f64129b18e5e0733abc650, type: 2}
+  - {fileID: 11400000, guid: 970c329e66e64e4cab829594d6c9afee, type: 2}
+  - {fileID: 11400000, guid: 732bcfd6e0b240daa8a5bbec3a45c01d, type: 2}
+  - {fileID: 11400000, guid: ba5346201b9347048567d920d2551724, type: 2}
+  weaponOfferChance: 0.35
+  priceGrowthPerWave: 0.1
+  sellFraction: 0.5
+  rerollBaseCost: 2
+  rerollCostPerWave: 0.5
+  rerollCostIncrease: 1
+  potionBasePrice: 5
+  potionPricePerWave: 1
+  potionHealFraction: 0.5

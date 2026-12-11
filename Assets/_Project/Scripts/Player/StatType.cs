@@ -16,4 +16,25 @@ namespace ReaperAndSouls.Player
         Regeneration,
         CritChance
     }
+
+    public static class StatTypeExtensions
+    {
+        /// <summary>True for stats stored as percent bonuses.</summary>
+        public static bool IsPercent(this StatType stat) =>
+            stat is StatType.MoveSpeed or StatType.Damage or StatType.AttackSpeed or StatType.Range or StatType.CritChance;
+
+        public static string DisplayName(this StatType stat) => stat switch
+        {
+            StatType.MaxHealth => "Max HP",
+            StatType.MoveSpeed => "Speed",
+            StatType.Damage => "Damage",
+            StatType.AttackSpeed => "Attack Speed",
+            StatType.Range => "Range",
+            StatType.Armor => "Armor",
+            StatType.PickupRadius => "Pickup Radius",
+            StatType.Regeneration => "HP Regen/s",
+            StatType.CritChance => "Crit Chance",
+            _ => stat.ToString()
+        };
+    }
 }
