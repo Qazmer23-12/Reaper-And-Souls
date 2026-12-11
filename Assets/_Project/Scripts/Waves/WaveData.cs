@@ -15,12 +15,16 @@ namespace ReaperAndSouls.Waves
         [SerializeField, Min(0.1f)] private float healthMultiplier = 1f;
         [SerializeField, Min(0.1f)] private float damageMultiplier = 1f;
         [SerializeField] private List<SpawnEntry> souls = new();
+        [Tooltip("If set, this is a boss wave: no timer and no regular spawns; it ends when the boss dies.")]
+        [SerializeField] private EnemyData boss;
 
         public float Duration => duration;
         public float SpawnInterval => spawnInterval;
         public int SoulsPerSpawn => soulsPerSpawn;
         public float HealthMultiplier => healthMultiplier;
         public float DamageMultiplier => damageMultiplier;
+        public EnemyData Boss => boss;
+        public bool IsBossWave => boss != null;
 
         /// <summary>Weighted random soul type, or null if the list is empty.</summary>
         public EnemyData PickSoul()

@@ -32,7 +32,7 @@ Assets/
   _Project/
     Art/          (.aseprite files, sprites)
     Audio/
-    Data/         (ScriptableObject assets: Player, Weapons, Enemies, Waves, ShopItems)
+    Data/         (ScriptableObject assets: Player, Weapons, Enemies, Boss, Waves, ShopItems)
     Prefabs/
     Scenes/
     Scripts/
@@ -41,6 +41,7 @@ Assets/
       Player/
       Weapons/
       Enemies/
+      Boss/       (BossController, BossData, boss-only attacks)
       Waves/
       Shop/
       Currency/   (CurrencyWisp, CurrencyCollector, CurrencyWallet)

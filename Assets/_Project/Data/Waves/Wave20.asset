@@ -15,16 +15,7 @@ MonoBehaviour:
   duration: 60
   spawnInterval: 0.8
   soulsPerSpawn: 4
-  healthMultiplier: 3.28
-  damageMultiplier: 2.52
-  souls:
-  - soul: {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
-    weight: 4
-  - soul: {fileID: 11400000, guid: 7c102200e2dc4235853ec1c0367e171f, type: 2}
-    weight: 2
-  - soul: {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
-    weight: 3
-  - soul: {fileID: 11400000, guid: ccf6213b992d45d78bcaf762c0970341, type: 2}
-    weight: 2
-  - soul: {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}
-    weight: 3
+  healthMultiplier: 1
+  damageMultiplier: 1
+  souls: []
+  boss: {fileID: 11400000, guid: dda5b1ecf90a4699af09a092d9c5402a, type: 2}

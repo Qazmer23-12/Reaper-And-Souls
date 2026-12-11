@@ -11,6 +11,13 @@ namespace ReaperAndSouls.Core
 
         public static void Register(Transform player) => Transform = player;
 
+        /// <summary>The player's IDamageable, if the player exists.</summary>
+        public static bool TryGetDamageable(out IDamageable damageable)
+        {
+            damageable = null;
+            return Exists && Transform.TryGetComponent(out damageable);
+        }
+
         public static void Unregister(Transform player)
         {
             if (Transform == player) Transform = null;

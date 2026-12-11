@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3775623826864154691
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_Name
+      value: ReaperCopy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4954344485709492939}
+    - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5494895137393636818}
+  m_SourcePrefab: {fileID: 100100000, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+--- !u!1 &6183052797683289595 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+  m_PrefabInstance: {fileID: 3775623826864154691}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4954344485709492939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183052797683289595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bded936c0f9e4b7691eccd0deb0cfde6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Enemies.ChaseMovement
+--- !u!114 &-5494895137393636818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183052797683289595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604cc42052cc406b8016daeadc738a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Enemies.ContactDamage

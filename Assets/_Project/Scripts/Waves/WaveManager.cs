@@ -1,5 +1,6 @@
 using ReaperAndSouls.Arena;
 using ReaperAndSouls.Core;
+using ReaperAndSouls.Enemies;
 using UnityEngine;
 
 namespace ReaperAndSouls.Waves
@@ -7,6 +8,7 @@ namespace ReaperAndSouls.Waves
     /// <summary>
     /// Runs the waves of a WaveSequence: wave timer, spawning through markers on the arena border,
     /// wave end and the break before the shop. Starts the next wave when the intermission ends.
+    /// A boss wave has no timer or regular spawns and ends when the boss is defeated.
     /// </summary>
     public class WaveManager : MonoBehaviour
     {
@@ -29,19 +31,21 @@ namespace ReaperAndSouls.Waves
         {
             GameEvents.IntermissionEnded += StartNextWave;
             GameEvents.PlayerDied += OnPlayerDied;
+            GameEvents.BossDefeated += OnBossDefeated;
         }
 
         private void OnDisable()
         {
             GameEvents.IntermissionEnded -= StartNextWave;
             GameEvents.PlayerDied -= OnPlayerDied;
+            GameEvents.BossDefeated -= OnBossDefeated;
         }
 
         private void Start() => StartNextWave();
 
         private void Update()
         {
-            if (!waveRunning) return;
+            if (!waveRunning || CurrentWave.IsBossWave) return;
 
             waveTimer -= Time.deltaTime;
             spawnTimer -= Time.deltaTime;
@@ -62,7 +66,16 @@ namespace ReaperAndSouls.Waves
             waveTimer = CurrentWave.Duration;
             spawnTimer = 0f;
             waveRunning = true;
-            GameEvents.RaiseWaveStarted(WaveNumber, CurrentWave.Duration);
+
+            if (CurrentWave.IsBossWave)
+            {
+                SpawnBoss();
+                GameEvents.RaiseWaveStarted(WaveNumber, 0f);
+            }
+            else
+            {
+                GameEvents.RaiseWaveStarted(WaveNumber, CurrentWave.Duration);
+            }
         }
 
         private void SpawnGroup()
@@ -70,13 +83,36 @@ namespace ReaperAndSouls.Waves
             WaveData wave = CurrentWave;
             for (int i = 0; i < wave.SoulsPerSpawn; i++)
             {
-                var soul = wave.PickSoul();
+                EnemyData soul = wave.PickSoul();
                 if (soul == null) continue;
 
-                Vector2 position = arena.RandomPointOnEdge(sequence.SpawnEdgeInset);
-                SpawnMarker marker = ObjectPools.Spawn(markerPrefab, position, Quaternion.identity);
-                marker.Begin(soul, wave.HealthMultiplier, wave.DamageMultiplier, sequence.SpawnWarningTime);
+                SpawnWithMarker(soul, arena.RandomPointOnEdge(sequence.SpawnEdgeInset));
             }
+        }
+
+        // The boss appears at the middle of the arena side farthest from the player.
+        private void SpawnBoss()
+        {
+            Rect area = arena.Area;
+            float inset = sequence.BossSpawnInset;
+            Vector2[] candidates =
+            {
+                new(area.center.x, area.yMax - inset), new(area.center.x, area.yMin + inset),
+                new(area.xMin + inset, area.center.y), new(area.xMax - inset, area.center.y)
+            };
+
+            Vector2 player = PlayerLocator.Exists ? PlayerLocator.Position : area.center;
+            Vector2 best = candidates[0];
+            foreach (Vector2 point in candidates)
+                if ((point - player).sqrMagnitude > (best - player).sqrMagnitude) best = point;
+
+            SpawnWithMarker(CurrentWave.Boss, best);
+        }
+
+        private void SpawnWithMarker(EnemyData soul, Vector2 position)
+        {
+            SpawnMarker marker = ObjectPools.Spawn(markerPrefab, position, Quaternion.identity);
+            marker.Begin(soul, CurrentWave.HealthMultiplier, CurrentWave.DamageMultiplier, sequence.SpawnWarningTime);
         }
 
         private void EndWave()
@@ -84,12 +120,17 @@ namespace ReaperAndSouls.Waves
             waveRunning = false;
             GameEvents.RaiseWaveEnded(WaveNumber);
 
-            // The final wave leads to victory (stage 6 replaces it with the boss fight).
+            // The final wave (the boss wave) leads to victory.
             if (IsLastWave) GameEvents.RaiseRunWon();
             else Invoke(nameof(StartIntermission), sequence.ShopDelay);
         }
 
         private void StartIntermission() => GameEvents.RaiseIntermissionStarted(WaveNumber);
+
+        private void OnBossDefeated(Vector2 position)
+        {
+            if (waveRunning && CurrentWave.IsBossWave) EndWave();
+        }
 
         private void OnPlayerDied()
         {

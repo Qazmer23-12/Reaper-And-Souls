@@ -64,6 +64,13 @@ namespace ReaperAndSouls.Enemies
             sprite.color = data.Color;
         }
 
+        /// <summary>Switches to another data asset without touching health (used by boss phases).</summary>
+        public void ChangeData(EnemyData data)
+        {
+            Data = data;
+            sprite.color = data.Color;
+        }
+
         /// <summary>Removes the soul without drops (e.g. at the end of a wave).</summary>
         public void Despawn() => ObjectPools.Release(this);
 

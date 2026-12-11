@@ -24,6 +24,12 @@ namespace ReaperAndSouls.Core
         /// <summary>The player leaves the shop; the next wave should start.</summary>
         public static event Action IntermissionEnded;
         public static event Action RunWon;
+        /// <summary>Boss current and max health.</summary>
+        public static event Action<float, float> BossHealthChanged;
+        /// <summary>New boss phase number (from 1).</summary>
+        public static event Action<int> BossPhaseChanged;
+        /// <summary>Boss died at this position.</summary>
+        public static event Action<Vector2> BossDefeated;
 
         public static void RaisePlayerHealthChanged(float current, float max) => PlayerHealthChanged?.Invoke(current, max);
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
@@ -35,6 +41,9 @@ namespace ReaperAndSouls.Core
         public static void RaiseIntermissionStarted(int completedWave) => IntermissionStarted?.Invoke(completedWave);
         public static void RaiseIntermissionEnded() => IntermissionEnded?.Invoke();
         public static void RaiseRunWon() => RunWon?.Invoke();
+        public static void RaiseBossHealthChanged(float current, float max) => BossHealthChanged?.Invoke(current, max);
+        public static void RaiseBossPhaseChanged(int phase) => BossPhaseChanged?.Invoke(phase);
+        public static void RaiseBossDefeated(Vector2 position) => BossDefeated?.Invoke(position);
 
         // Clears stale subscribers when Domain Reload is disabled in Enter Play Mode settings.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -50,6 +59,9 @@ namespace ReaperAndSouls.Core
             IntermissionStarted = null;
             IntermissionEnded = null;
             RunWon = null;
+            BossHealthChanged = null;
+            BossPhaseChanged = null;
+            BossDefeated = null;
         }
     }
 }

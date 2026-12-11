@@ -25,6 +25,9 @@ namespace ReaperAndSouls.DevTools
         private float waveEndTime;
         private int soulsCaught;
         private string banner;
+        private float bossHealth;
+        private float bossMaxHealth;
+        private int bossPhase;
 
         private void OnEnable()
         {
@@ -33,6 +36,8 @@ namespace ReaperAndSouls.DevTools
             GameEvents.SoulCaught += OnSoulCaught;
             GameEvents.PlayerDied += OnPlayerDied;
             GameEvents.RunWon += OnRunWon;
+            GameEvents.BossHealthChanged += OnBossHealthChanged;
+            GameEvents.BossPhaseChanged += OnBossPhaseChanged;
         }
 
         private void OnDisable()
@@ -42,6 +47,8 @@ namespace ReaperAndSouls.DevTools
             GameEvents.SoulCaught -= OnSoulCaught;
             GameEvents.PlayerDied -= OnPlayerDied;
             GameEvents.RunWon -= OnRunWon;
+            GameEvents.BossHealthChanged -= OnBossHealthChanged;
+            GameEvents.BossPhaseChanged -= OnBossPhaseChanged;
         }
 
         private void OnHealthChanged(float current, float max)
@@ -60,15 +67,25 @@ namespace ReaperAndSouls.DevTools
 
         private void OnPlayerDied() => banner = $"YOU DIED - reached wave {wave}, souls caught: {soulsCaught}";
 
+        private void OnBossHealthChanged(float current, float max)
+        {
+            bossHealth = current;
+            bossMaxHealth = max;
+        }
+
+        private void OnBossPhaseChanged(int phase) => bossPhase = phase;
+
         private void OnRunWon() => banner = $"VICTORY - souls caught: {soulsCaught}";
 
         private void OnGUI()
         {
             GUI.matrix = Matrix4x4.Scale(Vector3.one * scale);
 
-            GUILayout.BeginArea(new Rect(10f, 10f, 320f, 140f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(10f, 10f, 360f, 140f), GUI.skin.box);
             GUILayout.Label($"HP {health:0}/{maxHealth:0}   Wisps {wallet.Amount}");
-            GUILayout.Label($"Wave {wave}   Time {Mathf.Max(0f, waveEndTime - Time.time):0}s   Souls {soulsCaught}");
+            string time = bossPhase > 0 ? $"BOSS phase {bossPhase}: {bossHealth:0}/{bossMaxHealth:0}"
+                : $"Time {Mathf.Max(0f, waveEndTime - Time.time):0}s";
+            GUILayout.Label($"Wave {wave}   {time}   Souls {soulsCaught}");
             if (!string.IsNullOrEmpty(banner)) GUILayout.Label(banner);
             GUILayout.EndArea();
 

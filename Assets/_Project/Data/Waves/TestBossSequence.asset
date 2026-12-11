@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a317b5b7dac1407f81dd795ee69875d8, type: 3}
+  m_Name: TestBossSequence
+  m_EditorClassIdentifier: 
+  waves:
+  - {fileID: 11400000, guid: 0edf4bb1d06b4c7aa590d87dc476348c, type: 2}
+  spawnWarningTime: 1
+  spawnEdgeInset: 1
+  shopDelay: 1.5
+  bossSpawnInset: 3

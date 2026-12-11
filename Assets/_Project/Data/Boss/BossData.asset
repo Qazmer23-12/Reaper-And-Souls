@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89895e2ab8e94d588016c4e9c833e416, type: 3}
+  m_Name: BossData
+  m_EditorClassIdentifier: 
+  phases:
+  - soulData: {fileID: 11400000, guid: dda5b1ecf90a4699af09a092d9c5402a, type: 2}
+    startsAtHealth: 1
+  - soulData: {fileID: 11400000, guid: 7bef09fe1c3b4dcfb8044336de1bdf5d, type: 2}
+    startsAtHealth: 0.66
+  - soulData: {fileID: 11400000, guid: 66a50f5936774e1e9b3d826b172e7e4c, type: 2}
+    startsAtHealth: 0.33
+  sweepCooldown: 3.5
+  sweepRange: 4
+  sweepArc: 140
+  sweepWarningTime: 0.8
+  sweepDamageMultiplier: 2
+  summonSoul: {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  summonMin: 4
+  summonMax: 6
+  summonCooldown: 8
+  dashCooldown: 3
+  dashWarningTime: 0.6
+  dashSpeed: 14
+  dashDistance: 8
+  decoySoul: {fileID: 11400000, guid: d2d4aeb62832447f803c6ccec2c3d8ee, type: 2}
+  decoyCount: 3
+  decoySpread: 2.5
+  decoyCooldown: 9
+  burstCount: 40
+  burstSpeedMin: 3
+  burstSpeedMax: 9
+  burstLifetime: 1.5
+  burstSouls:
+  - {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  - {fileID: 11400000, guid: 7c102200e2dc4235853ec1c0367e171f, type: 2}
+  - {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
+  - {fileID: 11400000, guid: ccf6213b992d45d78bcaf762c0970341, type: 2}
+  - {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ReaperAndSouls.Enemies
 {
-    /// <summary>Shared attack timing: attacks every attackCooldown seconds when TryAttack succeeds; not while stunned.</summary>
+    /// <summary>Shared attack timing: attacks every Cooldown seconds when TryAttack succeeds; not while stunned.</summary>
     [RequireComponent(typeof(Soul), typeof(StatusEffects))]
     public abstract class SoulAttack : MonoBehaviour
     {
@@ -11,6 +11,8 @@ namespace ReaperAndSouls.Enemies
         private float cooldownTimer;
 
         protected Soul Soul { get; private set; }
+        /// <summary>Seconds between attacks; EnemyData.AttackCooldown unless an attack has its own value.</summary>
+        protected virtual float Cooldown => Soul.Data.AttackCooldown;
 
         protected virtual void Awake()
         {
@@ -27,7 +29,7 @@ namespace ReaperAndSouls.Enemies
             cooldownTimer -= Time.deltaTime;
             if (cooldownTimer > 0f || status.IsStunned) return;
 
-            if (TryAttack()) cooldownTimer = Soul.Data.AttackCooldown;
+            if (TryAttack()) cooldownTimer = Cooldown;
         }
 
         /// <summary>Attacks if possible; returns true if an attack happened.</summary>
