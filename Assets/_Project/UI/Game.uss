@@ -1,0 +1,156 @@
+/* Shared styles for all game screens. Palette: dark night blue, pale green soul glow. */
+
+.screen {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(6, 6, 16, 0.8);
+}
+
+.panel {
+    background-color: rgb(18, 18, 32);
+    border-width: 3px;
+    border-color: rgb(120, 230, 160);
+    border-radius: 6px;
+    padding: 28px 36px;
+    min-width: 560px;
+    align-items: stretch;
+}
+
+.title {
+    font-size: 56px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(225, 255, 232);
+    margin-bottom: 20px;
+}
+
+.title.victory { color: rgb(255, 225, 120); }
+
+.subtitle {
+    font-size: 24px;
+    -unity-text-align: middle-center;
+    color: rgb(160, 170, 200);
+    margin-bottom: 28px;
+}
+
+.text {
+    font-size: 26px;
+    color: rgb(220, 222, 240);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 24px;
+}
+
+.button {
+    font-size: 28px;
+    height: 60px;
+    margin: 6px 0;
+    color: rgb(235, 240, 255);
+    background-color: rgb(36, 38, 62);
+    border-width: 2px;
+    border-color: rgb(90, 160, 120);
+    border-radius: 4px;
+}
+
+.button:hover, .button:focus { background-color: rgb(56, 64, 100); border-color: rgb(150, 255, 190); }
+.button:active { background-color: rgb(80, 96, 140); }
+.button:disabled { opacity: 0.35; }
+.button.primary { background-color: rgb(40, 90, 64); }
+.button.primary:hover, .button.primary:focus { background-color: rgb(56, 124, 88); }
+.button.small { font-size: 20px; height: 40px; margin: 4px; flex-grow: 1; }
+
+/* ---------- HUD ---------- */
+
+.hud {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    padding: 24px;
+}
+
+.hud-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+.hud-side { width: 380px; }
+.hud-center { align-items: center; }
+
+.bar {
+    height: 32px;
+    background-color: rgb(40, 16, 24);
+    border-width: 2px;
+    border-color: rgb(8, 8, 12);
+    border-radius: 3px;
+}
+
+.bar-fill { height: 100%; width: 100%; background-color: rgb(210, 50, 70); }
+
+.bar-label {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+}
+
+.wisps { font-size: 30px; color: rgb(220, 255, 228); margin-top: 8px; -unity-font-style: bold; }
+.wave { font-size: 36px; color: rgb(225, 255, 232); -unity-font-style: bold; }
+.timer { font-size: 48px; color: rgb(255, 255, 255); -unity-font-style: bold; }
+
+.boss {
+    position: absolute;
+    left: 20%; right: 20%; bottom: 36px;
+    align-items: stretch;
+}
+
+.boss-name { font-size: 26px; color: rgb(220, 200, 255); -unity-font-style: bold; -unity-text-align: middle-center; }
+.boss-fill { background-color: rgb(140, 70, 210); }
+
+.layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+.damage-number {
+    position: absolute;
+    translate: -50% -50%;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+}
+
+.damage-number.crit { font-size: 32px; color: rgb(255, 220, 40); }
+
+/* ---------- Shop ---------- */
+
+.shop-panel { width: 1200px; }
+.shop-header { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.shop-header .title { margin-bottom: 0; font-size: 44px; }
+
+.offers { flex-direction: row; justify-content: space-between; margin-bottom: 12px; }
+
+.card {
+    width: 270px;
+    height: 300px;
+    padding: 14px;
+    background-color: rgb(28, 28, 48);
+    border-width: 2px;
+    border-color: rgb(70, 72, 110);
+    border-radius: 4px;
+    justify-content: space-between;
+}
+
+.card.locked { border-color: rgb(255, 210, 80); }
+.card.sold { opacity: 0.4; }
+.card-name { font-size: 26px; color: rgb(230, 255, 235); -unity-font-style: bold; white-space: normal; }
+.card-type { font-size: 18px; color: rgb(140, 150, 190); }
+.card-desc { font-size: 20px; color: rgb(220, 222, 240); white-space: normal; flex-grow: 1; margin-top: 8px; }
+.card-price { font-size: 24px; color: rgb(220, 255, 228); -unity-font-style: bold; }
+.card-buttons { flex-direction: row; }
+
+.shop-actions { flex-direction: row; }
+.shop-actions .button { flex-grow: 1; margin: 6px; }
+
+.section { font-size: 22px; color: rgb(140, 150, 190); margin-top: 10px; -unity-font-style: bold; }
+.weapons { flex-direction: row; flex-wrap: wrap; }
+.weapon-row { flex-direction: row; align-items: center; width: 33%; }
+.weapon-name { font-size: 20px; color: rgb(230, 232, 250); width: 190px; }
+.stats { font-size: 18px; color: rgb(200, 205, 225); white-space: normal; margin-bottom: 10px; }

@@ -34,7 +34,8 @@ Assets/
     Audio/
     Data/         (ScriptableObject assets: Player, Weapons, Enemies, Boss, Waves, ShopItems)
     Prefabs/
-    Scenes/
+    Scenes/       (MainMenu, Game)
+    UI/           (UI Toolkit: UXML screens, Game.uss, PanelSettings)
     Scripts/
       Core/       (GameEvents, ObjectPools, Health, StatusEffects, Layers, interfaces)
       Arena/      (ArenaBounds, CameraFollow)

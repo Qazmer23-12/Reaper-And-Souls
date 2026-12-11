@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement class="screen">
+        <ui:VisualElement class="panel">
+            <ui:Label class="title" text="PAUSED" />
+            <ui:Button name="resume-button" class="button primary" text="Resume" />
+            <ui:Button name="menu-button" class="button" text="Main Menu" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

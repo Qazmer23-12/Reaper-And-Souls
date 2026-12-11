@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement class="screen">
+        <ui:VisualElement class="panel shop-panel">
+            <ui:VisualElement class="shop-header">
+                <ui:Label name="shop-title" class="title" text="SHOP" />
+                <ui:Label name="shop-wisps" class="wisps" text="Wisps: 0" />
+            </ui:VisualElement>
+            <ui:VisualElement name="offers" class="offers" />
+            <ui:VisualElement class="shop-actions">
+                <ui:Button name="reroll-button" class="button" text="Reroll" />
+                <ui:Button name="potion-button" class="button" text="Healing Potion" />
+            </ui:VisualElement>
+            <ui:Label class="section" text="WEAPONS" />
+            <ui:VisualElement name="weapons" class="weapons" />
+            <ui:Label class="section" text="STATS" />
+            <ui:Label name="stats" class="stats" />
+            <ui:Button name="continue-button" class="button primary" text="NEXT WAVE" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

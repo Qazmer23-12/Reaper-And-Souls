@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement class="screen">
+        <ui:VisualElement class="panel">
+            <ui:Label class="title" text="REAPER &amp; SOULS" />
+            <ui:Label class="subtitle" text="Catch the souls that escaped the afterlife." />
+            <ui:Button name="play-button" class="button primary" text="Play" />
+            <ui:Button name="quit-button" class="button" text="Quit" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

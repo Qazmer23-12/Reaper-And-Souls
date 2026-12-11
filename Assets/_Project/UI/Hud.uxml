@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement class="hud-top" picking-mode="Ignore">
+            <ui:VisualElement class="hud-side" picking-mode="Ignore">
+                <ui:VisualElement class="bar" picking-mode="Ignore">
+                    <ui:VisualElement name="health-fill" class="bar-fill" picking-mode="Ignore" />
+                    <ui:Label name="health-label" class="bar-label" text="30 / 30" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="wisps-label" class="wisps" text="0" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-center" picking-mode="Ignore">
+                <ui:Label name="wave-label" class="wave" text="WAVE 1" picking-mode="Ignore" />
+                <ui:Label name="timer-label" class="timer" text="20" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-side" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="boss-panel" class="boss" picking-mode="Ignore">
+            <ui:Label class="boss-name" text="THE POSSESSED REAPER" picking-mode="Ignore" />
+            <ui:VisualElement class="bar" picking-mode="Ignore">
+                <ui:VisualElement name="boss-fill" class="bar-fill boss-fill" picking-mode="Ignore" />
+                <ui:Label name="boss-label" class="bar-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="damage-layer" class="layer" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -46,12 +46,14 @@ namespace ReaperAndSouls.Enemies
         private void OnEnable()
         {
             health.Died += OnDied;
+            health.Damaged += OnDamaged;
             GameEvents.WaveEnded += OnWaveEnded;
         }
 
         private void OnDisable()
         {
             health.Died -= OnDied;
+            health.Damaged -= OnDamaged;
             GameEvents.WaveEnded -= OnWaveEnded;
         }
 
@@ -75,6 +77,8 @@ namespace ReaperAndSouls.Enemies
         public void Despawn() => ObjectPools.Release(this);
 
         private void OnWaveEnded(int wave) => Despawn();
+
+        private void OnDamaged(float amount, bool isCrit) => GameEvents.RaiseEnemyDamaged(transform.position, amount, isCrit);
 
         private void OnDied()
         {

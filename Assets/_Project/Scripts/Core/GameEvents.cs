@@ -30,6 +30,8 @@ namespace ReaperAndSouls.Core
         public static event Action<int> BossPhaseChanged;
         /// <summary>Boss died at this position.</summary>
         public static event Action<Vector2> BossDefeated;
+        /// <summary>An enemy took damage: position, amount and whether it was a crit (damage numbers).</summary>
+        public static event Action<Vector2, float, bool> EnemyDamaged;
 
         public static void RaisePlayerHealthChanged(float current, float max) => PlayerHealthChanged?.Invoke(current, max);
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
@@ -44,6 +46,7 @@ namespace ReaperAndSouls.Core
         public static void RaiseBossHealthChanged(float current, float max) => BossHealthChanged?.Invoke(current, max);
         public static void RaiseBossPhaseChanged(int phase) => BossPhaseChanged?.Invoke(phase);
         public static void RaiseBossDefeated(Vector2 position) => BossDefeated?.Invoke(position);
+        public static void RaiseEnemyDamaged(Vector2 position, float amount, bool isCrit) => EnemyDamaged?.Invoke(position, amount, isCrit);
 
         // Clears stale subscribers when Domain Reload is disabled in Enter Play Mode settings.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -62,6 +65,7 @@ namespace ReaperAndSouls.Core
             BossHealthChanged = null;
             BossPhaseChanged = null;
             BossDefeated = null;
+            EnemyDamaged = null;
         }
     }
 }
