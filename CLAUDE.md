@@ -36,7 +36,7 @@ Assets/
     Prefabs/
     Scenes/
     Scripts/
-      Core/       (GameEvents, ObjectPool, Health, interfaces)
+      Core/       (GameEvents, ObjectPools, Health, StatusEffects, Layers, interfaces)
       Arena/      (ArenaBounds, CameraFollow)
       Player/
       Weapons/
@@ -44,6 +44,7 @@ Assets/
       Waves/
       Shop/
       UI/
+      DevTools/   (test helpers such as TrainingDummy; not used by the game)
 ```
 
 ## Key design facts

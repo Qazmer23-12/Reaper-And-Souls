@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2ca1fb561a3a16409733cf5de9d0e88, type: 3}
+  m_Name: Fireball
+  m_EditorClassIdentifier: 
+  displayName: Purple Fireball
+  icon: {fileID: 0}
+  prefab: {fileID: -4780401402117846372, guid: 26c18204d2950f04b8a93345a3469aa5, type: 3}
+  damage: 10
+  cooldown: 1.8
+  range: 7
+  damageGrowthPerLevel: 0.5
+  cooldownReductionPerLevel: 0.1
+  projectile: {fileID: 1776655333519423325, guid: 9c141361c464d8c45a5b9fb648b7e6a9, type: 3}
+  projectileSpeed: 9
+  projectileDistanceFactor: 1.5
+  pierce: 0
+  arcAngle: 0
+  areaRadius: 1.5
+  lineWidth: 0
+  stunDuration: 0
+  slowPercent: 0
+  slowDuration: 0

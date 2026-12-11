@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 813884778118528622}
   - component: {fileID: 493386173791468509}
   - component: {fileID: 4109848413096279386}
+  - component: {fileID: 6580029087189083320}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -211,3 +212,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4dbd0472b9c4027b605600de39acf9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Player.PlayerHealth
+--- !u!114 &6580029087189083320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8620945444685009518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bded87d11152a2498e24ecd900af903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Weapons.PlayerWeapons
+  startingWeapons:
+  - {fileID: 11400000, guid: 732bcfd6e0b240daa8a5bbec3a45c01d, type: 2}
+  - {fileID: 11400000, guid: 970c329e66e64e4cab829594d6c9afee, type: 2}
+  - {fileID: 11400000, guid: ba5346201b9347048567d920d2551724, type: 2}
+  - {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
+  - {fileID: 11400000, guid: e1a720de55f64129b18e5e0733abc650, type: 2}

@@ -1,0 +1,27 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace ReaperAndSouls.Weapons
+{
+    /// <summary>Wide melee swing: hits every enemy inside an arc around the player.</summary>
+    public class LongScythe : WeaponBase
+    {
+        private readonly List<Target> targets = new();
+
+        protected override void Attack(Target target)
+        {
+            Vector2 origin = OwnerPosition;
+            Vector2 direction = DirectionFromOwner(target);
+            float halfArc = Data.ArcAngle * 0.5f;
+
+            Targeting.FindInCircle(origin, Range, targets);
+            foreach (Target enemy in targets)
+            {
+                if (Vector2.Angle(direction, enemy.Position - origin) <= halfArc)
+                    DealDamage(enemy.Damageable);
+            }
+
+            if (Shape != null) Shape.DrawArc(origin, Range, direction, Data.ArcAngle);
+        }
+    }
+}

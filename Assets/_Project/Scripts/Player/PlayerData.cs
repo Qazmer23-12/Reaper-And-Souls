@@ -21,9 +21,19 @@ namespace ReaperAndSouls.Player
         [Header("Formulas")]
         [Tooltip("Armor value at which incoming damage is halved.")]
         [SerializeField, Min(1f)] private float armorScale = 15f;
+        [Tooltip("Damage multiplier of a critical hit.")]
+        [SerializeField, Min(1f)] private float critMultiplier = 2f;
+
+        [Header("Weapons")]
+        [SerializeField, Range(1, 6)] private int maxWeaponSlots = 6;
+        [Tooltip("Distance of weapon slots from the player's center, in units.")]
+        [SerializeField, Min(0f)] private float weaponOrbitRadius = 1f;
 
         public float BaseMoveSpeed => moveSpeed;
         public float ArmorScale => armorScale;
+        public float CritMultiplier => critMultiplier;
+        public int MaxWeaponSlots => maxWeaponSlots;
+        public float WeaponOrbitRadius => weaponOrbitRadius;
 
         /// <summary>Base value of a stat; percent stats start at 0.</summary>
         public float GetBase(StatType stat) => stat switch
