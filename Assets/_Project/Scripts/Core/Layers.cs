@@ -6,8 +6,11 @@ namespace ReaperAndSouls.Core
     public static class Layers
     {
         private static int? enemyMask;
+        private static int? playerMask;
 
         /// <summary>Souls and the boss.</summary>
         public static int EnemyMask => enemyMask ??= LayerMask.GetMask("Enemy");
+
+        public static int PlayerMask => playerMask ??= LayerMask.GetMask("Player");
     }
 }

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be7cbe91eb534f66b1e5eddbf2f87025, type: 3}
+  m_Name: Fugitive
+  m_EditorClassIdentifier: 
+  displayName: Fugitive
+  prefab: {fileID: 1339703940455773301, guid: 297eb3d9854fdc34aae30da9e2d08934, type: 3}
+  color: {r: 1, g: 0.25, b: 0.25, a: 1}
+  maxHealth: 6
+  moveSpeed: 4
+  damage: 0
+  attackCooldown: 1
+  currencyDrop: 3
+  keepDistance: 5
+  distanceTolerance: 1
+  wanderInterval: 1.5
+  attackRange: 7
+  projectile: {fileID: 0}
+  projectileSpeed: 6
+  projectileRange: 9
+  projectilesPerShot: 1
+  spreadAngle: 0
+  splitInto: {fileID: 0}
+  splitCount: 3
+  phaseInterval: 4
+  phaseDuration: 1.5

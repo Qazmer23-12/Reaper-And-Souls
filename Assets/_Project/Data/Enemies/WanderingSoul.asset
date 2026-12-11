@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be7cbe91eb534f66b1e5eddbf2f87025, type: 3}
+  m_Name: WanderingSoul
+  m_EditorClassIdentifier: 
+  displayName: Wandering Soul
+  prefab: {fileID: 1407909067271991798, guid: ba692cb9f5767cf4294eccfcbd443a45, type: 3}
+  color: {r: 0.3, g: 1, b: 0.3, a: 1}
+  maxHealth: 10
+  moveSpeed: 2
+  damage: 3
+  attackCooldown: 1
+  currencyDrop: 1
+  keepDistance: 5
+  distanceTolerance: 1
+  wanderInterval: 1.5
+  attackRange: 7
+  projectile: {fileID: 0}
+  projectileSpeed: 6
+  projectileRange: 9
+  projectilesPerShot: 1
+  spreadAngle: 0
+  splitInto: {fileID: 0}
+  splitCount: 3
+  phaseInterval: 4
+  phaseDuration: 1.5

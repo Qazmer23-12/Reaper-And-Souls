@@ -88,7 +88,7 @@ namespace ReaperAndSouls.Weapons
 
         private void CheckHits()
         {
-            Targeting.FindInCircle(transform.position, hitRadius, targets);
+            Targeting.FindInCircle(transform.position, hitRadius, launch.TargetMask, targets);
             if (targets.Count == 0) return;
 
             if (launch.AreaRadius > 0f)
@@ -112,7 +112,7 @@ namespace ReaperAndSouls.Weapons
         private void Explode()
         {
             Vector2 center = transform.position;
-            Targeting.FindInCircle(center, launch.AreaRadius, targets);
+            Targeting.FindInCircle(center, launch.AreaRadius, launch.TargetMask, targets);
             foreach (Target target in targets) launch.OnHit?.Invoke(target.Damageable);
             launch.OnExplode?.Invoke(center);
             Despawn();

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ReaperAndSouls.Core;
 using UnityEngine;
 
 namespace ReaperAndSouls.Weapons
@@ -14,7 +15,7 @@ namespace ReaperAndSouls.Weapons
             Vector2 direction = DirectionFromOwner(target);
             float halfArc = Data.ArcAngle * 0.5f;
 
-            Targeting.FindInCircle(origin, Range, targets);
+            Targeting.FindInCircle(origin, Range, Layers.EnemyMask, targets);
             foreach (Target enemy in targets)
             {
                 if (Vector2.Angle(direction, enemy.Position - origin) <= halfArc)

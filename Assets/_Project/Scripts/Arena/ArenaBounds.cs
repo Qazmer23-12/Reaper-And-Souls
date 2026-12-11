@@ -26,6 +26,24 @@ namespace ReaperAndSouls.Arena
             };
         }
 
+        /// <summary>Random point on the arena border, moved inside by inset units.</summary>
+        public Vector2 RandomPointOnEdge(float inset)
+        {
+            Rect area = Area;
+            float xMin = area.xMin + inset, xMax = area.xMax - inset;
+            float yMin = area.yMin + inset, yMax = area.yMax - inset;
+            float width = xMax - xMin, height = yMax - yMin;
+
+            // Pick a point along the perimeter so every border unit is equally likely.
+            float t = Random.value * 2f * (width + height);
+            if (t < width) return new Vector2(xMin + t, yMin);
+            t -= width;
+            if (t < width) return new Vector2(xMin + t, yMax);
+            t -= width;
+            if (t < height) return new Vector2(xMin, yMin + t);
+            return new Vector2(xMax, yMin + t - height);
+        }
+
         /// <summary>
         /// Clamps a view center so a view of the given half size stays inside the arena.
         /// If the view is larger than the arena on an axis, centers it on that axis.

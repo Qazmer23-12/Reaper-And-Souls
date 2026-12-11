@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ReaperAndSouls.Core;
 using UnityEngine;
 
 namespace ReaperAndSouls.Player
@@ -15,6 +16,10 @@ namespace ReaperAndSouls.Player
 
         public PlayerData Data => data;
         public float MoveSpeed => data.BaseMoveSpeed * GetMultiplier(StatType.MoveSpeed);
+
+        private void OnEnable() => PlayerLocator.Register(transform);
+
+        private void OnDisable() => PlayerLocator.Unregister(transform);
 
         public float Get(StatType stat)
         {

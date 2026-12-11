@@ -47,7 +47,7 @@ namespace ReaperAndSouls.Weapons
             Target target = default;
             if (NeedsTarget)
             {
-                if (!Targeting.TryFindNearest(OwnerPosition, Range, out target)) return;
+                if (!Targeting.TryFindNearest(OwnerPosition, Range, Layers.EnemyMask, out target)) return;
                 transform.right = target.Position - (Vector2)transform.position;
             }
 
@@ -93,6 +93,7 @@ namespace ReaperAndSouls.Weapons
                 MaxDistance = Range * Data.ProjectileDistanceFactor,
                 Pierce = Data.Pierce,
                 AreaRadius = Data.AreaRadius,
+                TargetMask = Layers.EnemyMask,
                 HomingTarget = homingTarget,
                 ReturnTo = returnTo,
                 OnHit = hitHandler,

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ReaperAndSouls.Core;
 
 namespace ReaperAndSouls.Weapons
 {
@@ -11,7 +12,7 @@ namespace ReaperAndSouls.Weapons
 
         protected override void Attack(Target target)
         {
-            Targeting.FindInCircle(OwnerPosition, Range, targets);
+            Targeting.FindInCircle(OwnerPosition, Range, Layers.EnemyMask, targets);
             foreach (Target enemy in targets)
             {
                 DealDamage(enemy.Damageable);

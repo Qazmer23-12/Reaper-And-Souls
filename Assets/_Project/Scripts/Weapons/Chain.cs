@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ReaperAndSouls.Core;
 using UnityEngine;
 
 namespace ReaperAndSouls.Weapons
@@ -16,7 +17,8 @@ namespace ReaperAndSouls.Weapons
             Vector2 end = origin + direction * length;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-            Targeting.FindInBox((origin + end) * 0.5f, new Vector2(length, Data.LineWidth), angle, targets);
+            Targeting.FindInBox((origin + end) * 0.5f, new Vector2(length, Data.LineWidth), angle,
+                Layers.EnemyMask, targets);
             foreach (Target enemy in targets)
             {
                 DealDamage(enemy.Damageable);

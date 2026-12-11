@@ -14,6 +14,8 @@ namespace ReaperAndSouls.Weapons
         public int Pierce;
         /// <summary>Explosion radius on first hit; 0 = no explosion.</summary>
         public float AreaRadius;
+        /// <summary>Layers the projectile can hit (Layers.EnemyMask or Layers.PlayerMask).</summary>
+        public int TargetMask;
         /// <summary>If valid, the projectile steers towards this enemy.</summary>
         public Target HomingTarget;
         /// <summary>If set, the projectile flies back here after MaxDistance (boomerang).</summary>

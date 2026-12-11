@@ -17,7 +17,8 @@ GameObject:
   - component: {fileID: 493386173791468509}
   - component: {fileID: 4109848413096279386}
   - component: {fileID: 6580029087189083320}
-  m_Layer: 0
+  - component: {fileID: 4075349653124094827}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -230,3 +231,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ba5346201b9347048567d920d2551724, type: 2}
   - {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
   - {fileID: 11400000, guid: e1a720de55f64129b18e5e0733abc650, type: 2}
+--- !u!114 &4075349653124094827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8620945444685009518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c716d608ee78490798ce0f8a03284b68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Currency.CurrencyCollector

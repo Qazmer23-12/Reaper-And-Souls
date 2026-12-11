@@ -43,6 +43,7 @@ Assets/
       Enemies/
       Waves/
       Shop/
+      Currency/   (CurrencyWisp, CurrencyCollector, CurrencyWallet)
       UI/
       DevTools/   (test helpers such as TrainingDummy; not used by the game)
 ```
