@@ -20,7 +20,7 @@ Full design document: `Docs/TZ.md` (in Russian). Read it before starting any new
 - **DRY:** no duplicated logic. Shared behaviour lives in base classes or reusable components.
 - **KISS:** simplest solution that works. No DI frameworks, no ECS, inheritance at most one level deep.
 - **SOLID:** one responsibility per class; extend via new classes/assets, not by editing existing ones; depend on interfaces (e.g. `IDamageable`).
-- All tunable numbers live in ScriptableObjects (`WeaponData`, `EnemyData`, `WaveData`, `ShopItemData`), never hard-coded.
+- All tunable numbers live in ScriptableObjects (`PlayerData`, `WeaponData`, `EnemyData`, `WaveData`, `ShopItemData`), never hard-coded.
 - Systems talk through events (`GameEvents`) and interfaces, not direct references between managers.
 - Pool frequently spawned objects (souls, projectiles, currency wisps) with `ObjectPool<T>`.
 - Code comments in English. Use `[SerializeField] private` fields instead of public fields.
@@ -32,11 +32,12 @@ Assets/
   _Project/
     Art/          (.aseprite files, sprites)
     Audio/
-    Data/         (ScriptableObject assets: Weapons, Enemies, Waves, ShopItems)
+    Data/         (ScriptableObject assets: Player, Weapons, Enemies, Waves, ShopItems)
     Prefabs/
     Scenes/
     Scripts/
-      Core/       (GameEvents, ObjectPool, interfaces)
+      Core/       (GameEvents, ObjectPool, Health, interfaces)
+      Arena/      (ArenaBounds, CameraFollow)
       Player/
       Weapons/
       Enemies/
