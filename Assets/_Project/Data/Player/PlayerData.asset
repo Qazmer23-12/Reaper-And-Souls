@@ -19,3 +19,12 @@ MonoBehaviour:
   regeneration: 0
   critChance: 5
   armorScale: 15
+  critMultiplier: 2
+  waveEndHealFraction: 0.3
+  maxWeaponSlots: 6
+  weaponMountHeight: 0.7
+  weaponOrbitRadius: 1.4
+  weaponOrbitVerticalScale: 1
+  weaponBobAmplitude: 0.05
+  weaponBobSpeed: 3
+  weaponTurnSpeed: 720

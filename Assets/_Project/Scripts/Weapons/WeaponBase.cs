@@ -7,7 +7,8 @@ using Random = UnityEngine.Random;
 namespace ReaperAndSouls.Weapons
 {
     /// <summary>
-    /// Shared weapon logic: cooldown, nearest-target search and damage with crits.
+    /// Shared weapon logic: cooldown, nearest-target search from the slot, smooth aiming
+    /// (at the nearest target, otherwise along the player's movement) and damage with crits.
     /// Each weapon only overrides Attack().
     /// </summary>
     public abstract class WeaponBase : MonoBehaviour
@@ -16,6 +17,9 @@ namespace ReaperAndSouls.Weapons
         [SerializeField] private AttackShape attackShape;
 
         private float cooldownTimer;
+        private Transform mount;
+        private Rigidbody2D ownerBody;
+        private float aimAngle;
         private Action<IDamageable> hitHandler;
 
         public WeaponData Data { get; private set; }
@@ -23,14 +27,21 @@ namespace ReaperAndSouls.Weapons
 
         protected PlayerStats Stats { get; private set; }
         protected AttackShape Shape => attackShape;
-        protected Vector2 OwnerPosition => Stats.transform.position;
+        /// <summary>The weapon mount at the Reaper's hands, the center of the slot ring (used by auras).</summary>
+        protected Vector2 OwnerPosition => mount.position;
+        /// <summary>The weapon's own slot: origin of target search, swings, strikes and projectiles.</summary>
+        protected Vector2 AttackOrigin => transform.position;
         protected float Range => Data.Range * Stats.GetMultiplier(StatType.Range);
         protected float Cooldown => Data.GetCooldown(Level) / Stats.GetMultiplier(StatType.AttackSpeed);
         /// <summary>False for weapons that attack without a target (auras).</summary>
         protected virtual bool NeedsTarget => true;
+        /// <summary>False for weapons that should not turn (e.g. a hanging lamp).</summary>
+        protected virtual bool Aims => true;
 
-        public void Initialize(WeaponData data, int level, PlayerStats stats)
+        public void Initialize(WeaponData data, int level, PlayerStats stats, Transform weaponMount)
         {
+            mount = weaponMount;
+            ownerBody = stats.GetComponent<Rigidbody2D>();
             Data = data;
             Level = Mathf.Clamp(level, 1, WeaponData.MaxLevel);
             Stats = stats;
@@ -42,23 +53,43 @@ namespace ReaperAndSouls.Weapons
             if (Data == null) return;
 
             cooldownTimer -= Time.deltaTime;
-            if (cooldownTimer > 0f) return;
 
             Target target = default;
-            if (NeedsTarget)
-            {
-                if (!Targeting.TryFindNearest(OwnerPosition, Range, Layers.EnemyMask, out target)) return;
-                transform.right = target.Position - (Vector2)transform.position;
-            }
+            bool hasTarget = (NeedsTarget || Aims) &&
+                             Targeting.TryFindNearest(AttackOrigin, Range, Layers.EnemyMask, out target);
+            if (Aims) TurnTowards(hasTarget ? target.Position - AttackOrigin : ownerBody.linearVelocity);
 
+            if (cooldownTimer > 0f || NeedsTarget && !hasTarget) return;
+
+            if (Aims && hasTarget) SetAim(target.Position - AttackOrigin); // face the target exactly when striking
             Attack(target);
             cooldownTimer = Cooldown;
+        }
+
+        // Turns smoothly towards a direction; a zero direction keeps the current aim.
+        private void TurnTowards(Vector2 direction)
+        {
+            if (direction.sqrMagnitude < 0.0001f) return;
+            float target = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            ApplyAim(Mathf.MoveTowardsAngle(aimAngle, target, Stats.Data.WeaponTurnSpeed * Time.deltaTime));
+        }
+
+        private void SetAim(Vector2 direction) => ApplyAim(Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+
+        // Rotates the weapon; mirrored vertically when pointing left so the art never hangs upside down.
+        private void ApplyAim(float angle)
+        {
+            aimAngle = angle;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            Vector3 scale = transform.localScale;
+            scale.y = Mathf.Abs(scale.y) * (Mathf.Cos(angle * Mathf.Deg2Rad) < 0f ? -1f : 1f);
+            transform.localScale = scale;
         }
 
         /// <summary>Performs one attack. target is default for weapons with NeedsTarget = false.</summary>
         protected abstract void Attack(Target target);
 
-        protected Vector2 DirectionFromOwner(Target target) => (target.Position - OwnerPosition).normalized;
+        protected Vector2 DirectionFromOrigin(Target target) => (target.Position - AttackOrigin).normalized;
 
         /// <summary>Rolls damage for one hit, with player damage bonus and crit chance.</summary>
         protected void DealDamage(IDamageable damageable)

@@ -28,15 +28,30 @@ namespace ReaperAndSouls.Player
 
         [Header("Weapons")]
         [SerializeField, Range(1, 6)] private int maxWeaponSlots = 6;
-        [Tooltip("Distance of weapon slots from the player's center, in units.")]
-        [SerializeField, Min(0f)] private float weaponOrbitRadius = 1f;
+        [Tooltip("Height of the center of the weapon ring (middle of the Reaper's body) above the feet pivot, in units.")]
+        [SerializeField, Min(0f)] private float weaponMountHeight = 0.7f;
+        [Tooltip("Radius of the weapon slot ring around the mount, in units.")]
+        [SerializeField, Min(0f)] private float weaponOrbitRadius = 1.4f;
+        [Tooltip("Vertical squash of the slot ring: 1 = circle, lower values keep the top slot below the face.")]
+        [SerializeField, Range(0f, 1f)] private float weaponOrbitVerticalScale = 1f;
+        [Tooltip("Height of the idle up-down float of each weapon, in units.")]
+        [SerializeField, Min(0f)] private float weaponBobAmplitude = 0.05f;
+        [Tooltip("Speed of the float, in radians per second (3 = one cycle in about 2 seconds).")]
+        [SerializeField, Min(0f)] private float weaponBobSpeed = 3f;
+        [Tooltip("How fast weapons turn towards a target or the movement direction, in degrees per second.")]
+        [SerializeField, Min(0f)] private float weaponTurnSpeed = 720f;
 
         public float BaseMoveSpeed => moveSpeed;
         public float ArmorScale => armorScale;
         public float CritMultiplier => critMultiplier;
         public float WaveEndHealFraction => waveEndHealFraction;
         public int MaxWeaponSlots => maxWeaponSlots;
+        public float WeaponMountHeight => weaponMountHeight;
         public float WeaponOrbitRadius => weaponOrbitRadius;
+        public float WeaponOrbitVerticalScale => weaponOrbitVerticalScale;
+        public float WeaponBobAmplitude => weaponBobAmplitude;
+        public float WeaponBobSpeed => weaponBobSpeed;
+        public float WeaponTurnSpeed => weaponTurnSpeed;
 
         /// <summary>Base value of a stat; percent stats start at 0.</summary>
         public float GetBase(StatType stat) => stat switch

@@ -5,7 +5,10 @@ using UnityEngine.Rendering.Universal;
 
 namespace ReaperAndSouls.Weapons
 {
-    /// <summary>Constant aura around the player: damages and slows enemies every tick. Its light matches the aura range.</summary>
+    /// <summary>
+    /// Constant aura centered on the Reaper (the weapon mount), not on the lamp's slot: damages and slows
+    /// enemies every tick. Its light matches the aura range. The lamp itself floats but does not turn.
+    /// </summary>
     public class Lamp : WeaponBase
     {
         [Tooltip("Optional Light 2D that follows the player; its outer radius equals the aura range.")]
@@ -16,6 +19,7 @@ namespace ReaperAndSouls.Weapons
         private readonly List<Target> targets = new();
 
         protected override bool NeedsTarget => false;
+        protected override bool Aims => false;
 
         protected override void Attack(Target target)
         {

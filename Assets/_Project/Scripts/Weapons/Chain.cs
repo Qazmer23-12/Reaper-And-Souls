@@ -4,15 +4,18 @@ using UnityEngine;
 
 namespace ReaperAndSouls.Weapons
 {
-    /// <summary>Straight line strike from the player; hits and briefly stuns everything on the line.</summary>
+    /// <summary>Straight line strike from the weapon's slot; hits and briefly stuns everything on the line.</summary>
     public class Chain : WeaponBase
     {
+        [Tooltip("Optional tiled chain-link sprite shown along the strike line.")]
+        [SerializeField] private SpriteLine chainLine;
+
         private readonly List<Target> targets = new();
 
         protected override void Attack(Target target)
         {
-            Vector2 origin = OwnerPosition;
-            Vector2 direction = DirectionFromOwner(target);
+            Vector2 origin = AttackOrigin;
+            Vector2 direction = DirectionFromOrigin(target);
             float length = Range;
             Vector2 end = origin + direction * length;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -26,6 +29,7 @@ namespace ReaperAndSouls.Weapons
             }
 
             if (Shape != null) Shape.DrawLine(origin, end);
+            if (chainLine != null) chainLine.Show(origin, end);
         }
     }
 }

@@ -6,7 +6,10 @@ using UnityEngine;
 
 namespace ReaperAndSouls.Weapons
 {
-    /// <summary>The player's weapon slots: adds, removes and arranges weapons around the player.</summary>
+    /// <summary>
+    /// The player's weapon slots: adds, removes and arranges up to 6 weapons evenly on a ring around a mount
+    /// at hand height, and makes each one float up and down with its own phase. Weapons attack from their slot.
+    /// </summary>
     [RequireComponent(typeof(PlayerStats), typeof(Health))]
     public class PlayerWeapons : MonoBehaviour
     {
@@ -15,6 +18,7 @@ namespace ReaperAndSouls.Weapons
         private readonly List<WeaponBase> weapons = new();
         private PlayerStats stats;
         private Health health;
+        private Transform mount;
 
         public event Action Changed;
 
@@ -25,6 +29,10 @@ namespace ReaperAndSouls.Weapons
         {
             stats = GetComponent<PlayerStats>();
             health = GetComponent<Health>();
+
+            mount = new GameObject("WeaponMount").transform;
+            mount.SetParent(transform, false);
+            mount.localPosition = new Vector3(0f, stats.Data.WeaponMountHeight, 0f);
         }
 
         private void OnEnable() => health.Died += OnDied;
@@ -37,6 +45,22 @@ namespace ReaperAndSouls.Weapons
         }
 
         /// <summary>True if the weapon fits into a free slot or merges with an equal one.</summary>
+        // Recomputed every frame, so PlayerData ring values can be tuned live in Play Mode.
+        private void Update()
+        {
+            PlayerData data = stats.Data;
+            mount.localPosition = new Vector3(0f, data.WeaponMountHeight, 0f);
+
+            float time = Time.time * data.WeaponBobSpeed;
+            for (int i = 0; i < weapons.Count; i++)
+            {
+                // Each slot gets its own phase so the weapons do not float in sync.
+                float phase = Mathf.PI * 2f * i / weapons.Count;
+                Vector3 bob = Vector3.up * (Mathf.Sin(time + phase) * data.WeaponBobAmplitude);
+                weapons[i].transform.localPosition = GetSlotPosition(i) + bob;
+            }
+        }
+
         public bool CanAdd(WeaponData data, int level) => HasFreeSlot || Find(data, level) != null && level < WeaponData.MaxLevel;
 
         /// <summary>
@@ -60,10 +84,10 @@ namespace ReaperAndSouls.Weapons
         {
             if (data == null || data.Prefab == null || !HasFreeSlot) return false;
 
-            WeaponBase weapon = Instantiate(data.Prefab, transform);
-            weapon.Initialize(data, level, stats);
+            WeaponBase weapon = Instantiate(data.Prefab, mount);
+            weapon.Initialize(data, level, stats, mount);
             weapons.Add(weapon);
-            ArrangeSlots();
+            weapon.transform.localPosition = GetSlotPosition(weapons.Count - 1);
             Changed?.Invoke();
             return true;
         }
@@ -72,21 +96,17 @@ namespace ReaperAndSouls.Weapons
         {
             if (!weapons.Remove(weapon)) return;
             Destroy(weapon.gameObject);
-            ArrangeSlots();
             Changed?.Invoke();
         }
 
         private WeaponBase Find(WeaponData data, int level) => weapons.Find(w => w.Data == data && w.Level == level);
 
-        // Spreads weapons evenly on a circle around the player, starting at the top.
-        private void ArrangeSlots()
+        // Slots are spread evenly on the ring around the mount, starting at the right side.
+        private Vector3 GetSlotPosition(int index)
         {
-            float radius = stats.Data.WeaponOrbitRadius;
-            for (int i = 0; i < weapons.Count; i++)
-            {
-                float angle = (90f + 360f * i / weapons.Count) * Mathf.Deg2Rad;
-                weapons[i].transform.localPosition = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-            }
+            PlayerData data = stats.Data;
+            float angle = 360f * index / weapons.Count * Mathf.Deg2Rad;
+            return new Vector3(Mathf.Cos(angle), Mathf.Sin(angle) * data.WeaponOrbitVerticalScale, 0f) * data.WeaponOrbitRadius;
         }
 
         private void OnDied()

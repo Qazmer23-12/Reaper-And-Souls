@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2545506777681354470}
   - component: {fileID: 4216200370547075661}
   - component: {fileID: 3753964928588040125}
+  - component: {fileID: 4172739346528249602}
   m_Layer: 0
   m_Name: SoulProjectile
   m_TagString: Untagged
@@ -28,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.35, y: 0.35, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 12
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: -2657045531846952463, guid: ee04e980afcfcca48b44c698d959abfe, type: 3}
   m_Color: {r: 0.23137255, g: 0.41960785, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,3 +108,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Weapons.Projectile
   hitRadius: 0.18
   spinSpeed: 0
+--- !u!95 &4172739346528249602
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164416884946634325}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 4906988324504323652, guid: ee04e980afcfcca48b44c698d959abfe, type: 3}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
