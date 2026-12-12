@@ -18,6 +18,8 @@ GameObject:
   - component: {fileID: 4109848413096279386}
   - component: {fileID: 6580029087189083320}
   - component: {fileID: 4075349653124094827}
+  - component: {fileID: 3786875537947365255}
+  - component: {fileID: 7306504340908654088}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -89,7 +91,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: -7665972335304474102, guid: c511f3e2e0aacd74aafc7c6d3173451d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -199,7 +201,7 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.6}
   m_Radius: 0.4
 --- !u!114 &4109848413096279386
 MonoBehaviour:
@@ -226,11 +228,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Weapons.PlayerWeapons
   startingWeapons:
-  - {fileID: 11400000, guid: 732bcfd6e0b240daa8a5bbec3a45c01d, type: 2}
-  - {fileID: 11400000, guid: 970c329e66e64e4cab829594d6c9afee, type: 2}
-  - {fileID: 11400000, guid: ba5346201b9347048567d920d2551724, type: 2}
   - {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
-  - {fileID: 11400000, guid: e1a720de55f64129b18e5e0733abc650, type: 2}
 --- !u!114 &4075349653124094827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,3 +241,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c716d608ee78490798ce0f8a03284b68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Currency.CurrencyCollector
+--- !u!95 &3786875537947365255
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8620945444685009518}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: -1709606821486134543, guid: c511f3e2e0aacd74aafc7c6d3173451d, type: 3}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7306504340908654088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8620945444685009518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58f51a6bb58149b4b58e631753f98c57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Player.PlayerAnimation
+  idleState: Idle
+  runState: Run
+  runThreshold: 0.1
+  spriteFacesLeft: 0

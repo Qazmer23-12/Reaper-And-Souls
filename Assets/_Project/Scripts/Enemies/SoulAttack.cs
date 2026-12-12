@@ -24,7 +24,7 @@ namespace ReaperAndSouls.Enemies
 
         private void Update()
         {
-            if (Soul.Data == null) return;
+            if (Soul.Data == null || Soul.IsDying) return;
 
             cooldownTimer -= Time.deltaTime;
             if (cooldownTimer > 0f || status.IsStunned) return;

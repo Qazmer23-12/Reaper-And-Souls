@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4158644597089766117}
   - component: {fileID: 6355489305463124183}
   - component: {fileID: 3682169305341386973}
+  - component: {fileID: 4227777087620633019}
   m_Layer: 0
   m_Name: CurrencyWisp
   m_TagString: Untagged
@@ -28,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.08754, y: 0.47969, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 6213405626087446375, guid: 68769130325d90f41b7be00947c22aeb, type: 3}
   m_Color: {r: 0.9098039, g: 1, b: 0.9098039, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110,3 +111,25 @@ MonoBehaviour:
   bobSpeed: 3
   flyAcceleration: 40
   collectDistance: 0.3
+--- !u!95 &4227777087620633019
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8515554952067534454}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: -4962453422859436154, guid: 68769130325d90f41b7be00947c22aeb, type: 3}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

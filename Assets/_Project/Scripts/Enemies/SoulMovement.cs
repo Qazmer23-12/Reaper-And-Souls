@@ -21,7 +21,7 @@ namespace ReaperAndSouls.Enemies
 
         private void FixedUpdate()
         {
-            if (Soul.Data == null || !PlayerLocator.Exists)
+            if (Soul.Data == null || Soul.IsDying || !PlayerLocator.Exists)
             {
                 body.linearVelocity = Vector2.zero;
                 return;
