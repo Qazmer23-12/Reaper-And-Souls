@@ -154,3 +154,11 @@
 .weapon-row { flex-direction: row; align-items: center; width: 33%; }
 .weapon-name { font-size: 20px; color: rgb(230, 232, 250); width: 190px; }
 .stats { font-size: 18px; color: rgb(200, 205, 225); white-space: normal; margin-bottom: 10px; }
+
+/* Volume sliders (pause menu, main menu) */
+.volume { margin: 10px 0; }
+.volume > .unity-label { font-size: 24px; color: rgb(220, 222, 240); min-width: 140px; }
+.volume #unity-tracker { background-color: rgb(36, 38, 62); border-color: rgb(90, 160, 120); height: 8px; margin-top: -4px; }
+.volume #unity-dragger { background-color: rgb(150, 255, 190); border-color: rgb(150, 255, 190); width: 18px; height: 22px; margin-top: -11px; }
+.volume:focus #unity-dragger, .volume:hover #unity-dragger { background-color: rgb(255, 255, 255); }
+.volume:focus > .unity-label { color: rgb(150, 255, 190); }

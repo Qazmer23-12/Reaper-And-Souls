@@ -32,6 +32,14 @@ namespace ReaperAndSouls.Core
         public static event Action<Vector2> BossDefeated;
         /// <summary>An enemy took damage: position, amount and whether it was a crit (damage numbers).</summary>
         public static event Action<Vector2, float, bool> EnemyDamaged;
+        /// <summary>Wisps were spent in the shop on an offer or a potion.</summary>
+        public static event Action Purchased;
+        /// <summary>The shop offers were rerolled.</summary>
+        public static event Action ShopRerolled;
+        /// <summary>Any UI button was pressed.</summary>
+        public static event Action UIClicked;
+        /// <summary>A weapon attacked; the argument is its attack sound.</summary>
+        public static event Action<SoundEffect> WeaponAttacked;
 
         public static void RaisePlayerHealthChanged(float current, float max) => PlayerHealthChanged?.Invoke(current, max);
         public static void RaisePlayerDied() => PlayerDied?.Invoke();
@@ -47,6 +55,10 @@ namespace ReaperAndSouls.Core
         public static void RaiseBossPhaseChanged(int phase) => BossPhaseChanged?.Invoke(phase);
         public static void RaiseBossDefeated(Vector2 position) => BossDefeated?.Invoke(position);
         public static void RaiseEnemyDamaged(Vector2 position, float amount, bool isCrit) => EnemyDamaged?.Invoke(position, amount, isCrit);
+        public static void RaisePurchased() => Purchased?.Invoke();
+        public static void RaiseShopRerolled() => ShopRerolled?.Invoke();
+        public static void RaiseUIClicked() => UIClicked?.Invoke();
+        public static void RaiseWeaponAttacked(SoundEffect sound) => WeaponAttacked?.Invoke(sound);
 
         // Clears stale subscribers when Domain Reload is disabled in Enter Play Mode settings.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -66,6 +78,10 @@ namespace ReaperAndSouls.Core
             BossPhaseChanged = null;
             BossDefeated = null;
             EnemyDamaged = null;
+            Purchased = null;
+            ShopRerolled = null;
+            UIClicked = null;
+            WeaponAttacked = null;
         }
     }
 }

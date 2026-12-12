@@ -16,6 +16,12 @@ MonoBehaviour:
   icon: {fileID: 0}
   prefab: {fileID: -4780401402117846372, guid: 26c18204d2950f04b8a93345a3469aa5, type: 3}
   basePrice: 18
+  attackSound:
+    clips:
+    - {fileID: 8300000, guid: 9b624d9b42ece214b87405646369bf6d, type: 3}
+    volume: 0.6
+    pitchVariation: 0.1
+    minInterval: 0.05
   damage: 10
   cooldown: 1.8
   range: 7

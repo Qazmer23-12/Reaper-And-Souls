@@ -1,3 +1,4 @@
+using ReaperAndSouls.Core;
 using UnityEngine;
 
 namespace ReaperAndSouls.Weapons
@@ -17,6 +18,9 @@ namespace ReaperAndSouls.Weapons
         [SerializeField] private WeaponBase prefab;
         [Tooltip("Shop price of level I on wave 1; higher levels cost basePrice x level.")]
         [SerializeField, Min(0)] private int basePrice = 15;
+
+        [Tooltip("Played on every attack. For auras (lamp) usually left empty: they attack every tick.")]
+        [SerializeField] private SoundEffect attackSound = new();
 
         [Header("Stats (level I)")]
         [SerializeField, Min(0f)] private float damage = 10f;
@@ -56,6 +60,7 @@ namespace ReaperAndSouls.Weapons
         public Sprite Icon => icon;
         public WeaponBase Prefab => prefab;
         public int BasePrice => basePrice;
+        public SoundEffect AttackSound => attackSound;
         public float Range => range;
         public Projectile Projectile => projectile;
         public float ProjectileSpeed => projectileSpeed;

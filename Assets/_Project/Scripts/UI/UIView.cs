@@ -1,4 +1,6 @@
 using System;
+using ReaperAndSouls.Audio;
+using ReaperAndSouls.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -23,8 +25,26 @@ namespace ReaperAndSouls.UI
         protected Button BindButton(string name, Action onClick)
         {
             Button button = Find<Button>(name);
-            button.clicked += onClick;
+            button.clicked += WithClickSound(onClick);
             return button;
+        }
+
+        /// <summary>Wraps a button action so every press also raises the UI click event (click sound).</summary>
+        protected static Action WithClickSound(Action onClick) => () =>
+        {
+            GameEvents.RaiseUIClicked();
+            onClick();
+        };
+
+        /// <summary>Connects a slider (0..1) to a saved volume channel.</summary>
+        protected Slider BindVolumeSlider(string name, VolumeChannel channel)
+        {
+            Slider slider = Find<Slider>(name);
+            slider.lowValue = 0f;
+            slider.highValue = 1f;
+            slider.SetValueWithoutNotify(VolumeSettings.Get(channel));
+            slider.RegisterValueChangedCallback(change => VolumeSettings.Set(channel, change.newValue));
+            return slider;
         }
 
         protected void SetVisible(bool visible) => Root.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;

@@ -63,6 +63,7 @@ namespace ReaperAndSouls.Weapons
 
             if (Aims && hasTarget) SetAim(target.Position - AttackOrigin); // face the target exactly when striking
             Attack(target);
+            GameEvents.RaiseWeaponAttacked(Data.AttackSound);
             cooldownTimer = Cooldown;
         }
 

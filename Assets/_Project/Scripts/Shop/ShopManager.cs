@@ -80,6 +80,7 @@ namespace ReaperAndSouls.Shop
 
             offer.MarkSold();
             Changed?.Invoke();
+            GameEvents.RaisePurchased();
             return true;
         }
 
@@ -96,6 +97,7 @@ namespace ReaperAndSouls.Shop
             rerollCount++;
             RollOffers();
             Changed?.Invoke();
+            GameEvents.RaiseShopRerolled();
             return true;
         }
 
@@ -104,6 +106,7 @@ namespace ReaperAndSouls.Shop
             if (!IsOpen || playerHealth.Current >= playerHealth.Max || !wallet.TrySpend(PotionPrice)) return false;
             playerHealth.HealFraction(data.PotionHealFraction);
             Changed?.Invoke();
+            GameEvents.RaisePurchased();
             return true;
         }
 

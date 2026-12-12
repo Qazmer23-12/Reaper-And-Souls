@@ -1,3 +1,4 @@
+using ReaperAndSouls.Audio;
 using ReaperAndSouls.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,6 +21,8 @@ namespace ReaperAndSouls.UI
         {
             resumeButton = BindButton("resume-button", Resume);
             BindButton("menu-button", () => SceneLoader.Load(SceneLoader.MainMenu));
+            BindVolumeSlider("music-slider", VolumeChannel.Music);
+            BindVolumeSlider("sfx-slider", VolumeChannel.Sfx);
             Hide();
 
             pauseAction.action.Enable();

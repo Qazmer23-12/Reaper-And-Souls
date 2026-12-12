@@ -5,6 +5,8 @@
             <ui:Label class="title" text="REAPER &amp; SOULS" />
             <ui:Label class="subtitle" text="Catch the souls that escaped the afterlife." />
             <ui:Button name="play-button" class="button primary" text="Play" />
+            <ui:Slider name="music-slider" label="Music" class="volume" />
+            <ui:Slider name="sfx-slider" label="Sounds" class="volume" />
             <ui:Button name="quit-button" class="button" text="Quit" />
         </ui:VisualElement>
     </ui:VisualElement>

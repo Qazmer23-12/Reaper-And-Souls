@@ -129,7 +129,7 @@ namespace ReaperAndSouls.UI
 
         private static Button CreateButton(string text, System.Action onClick)
         {
-            var button = new Button(onClick) { text = text };
+            var button = new Button(WithClickSound(onClick)) { text = text };
             button.AddToClassList("button");
             button.AddToClassList("small");
             return button;

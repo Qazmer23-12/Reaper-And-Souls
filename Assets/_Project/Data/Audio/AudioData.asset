@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 995f2e189bab4e489fda18781cc9a222, type: 3}
+  m_Name: AudioData
+  m_EditorClassIdentifier: 
+  menuMusic: {fileID: 8300000, guid: 49a09e1899babb048b42275decbc7314, type: 3}
+  arenaMusic: {fileID: 8300000, guid: bed74266efd71cf4589684ba7a65ba9c, type: 3}
+  bossMusic: {fileID: 8300000, guid: f048f4486ba999248aad884ff5b4ae41, type: 3}
+  musicVolume: 0.7
+  crossfadeTime: 1.5
+  soulCaught:
+    clips:
+    - {fileID: 8300000, guid: 9385164a92fb3c848bc67322d764e6a7, type: 3}
+    volume: 0.6
+    pitchVariation: 0.15
+    minInterval: 0.04
+  enemyHit:
+    clips:
+    - {fileID: 8300000, guid: d6231272775b249438c9c9b43e77df06, type: 3}
+    volume: 0.35
+    pitchVariation: 0.15
+    minInterval: 0.05
+  critHit:
+    clips:
+    - {fileID: 8300000, guid: cc22f966c953fbf46b31aba4ad4726b1, type: 3}
+    volume: 0.6
+    pitchVariation: 0.1
+    minInterval: 0.05
+  wispCollected:
+    clips:
+    - {fileID: 8300000, guid: 65d560010105bcc40b787a76b8df9835, type: 3}
+    volume: 0.4
+    pitchVariation: 0.2
+    minInterval: 0.03
+  purchase:
+    clips:
+    - {fileID: 8300000, guid: 14e80e94c6c940241a46f54e6aeb821b, type: 3}
+    volume: 0.8
+    pitchVariation: 0.05
+    minInterval: 0.05
+  shopReroll:
+    clips:
+    - {fileID: 8300000, guid: cc1e94985cc0e8848a2e4f26d4a77318, type: 3}
+    volume: 0.8
+    pitchVariation: 0.05
+    minInterval: 0.05
+  uiClick:
+    clips:
+    - {fileID: 8300000, guid: 3d091d5eff341ba49b21c63a99f8ef69, type: 3}
+    volume: 0.6
+    pitchVariation: 0.05
+    minInterval: 0.03
+  waveStart:
+    clips:
+    - {fileID: 8300000, guid: 3b667e23ab826fa4caf2f06b56fd63c4, type: 3}
+    volume: 0.9
+    pitchVariation: 0
+    minInterval: 0.5
+  playerHurt:
+    clips:
+    - {fileID: 8300000, guid: 2cb435cf84988cd45a695b8dd50d697e, type: 3}
+    volume: 0.8
+    pitchVariation: 0.1
+    minInterval: 0.2
+  playerDied:
+    clips:
+    - {fileID: 8300000, guid: a35b0b8e541cbdd47814745f1d7ca1ce, type: 3}
+    volume: 1
+    pitchVariation: 0
+    minInterval: 0
+  bossPhase:
+    clips:
+    - {fileID: 8300000, guid: ba020bc05d2d2834b8b381d5ce9ffb4c, type: 3}
+    volume: 1
+    pitchVariation: 0
+    minInterval: 0
+  bossDefeated:
+    clips:
+    - {fileID: 8300000, guid: ba020bc05d2d2834b8b381d5ce9ffb4c, type: 3}
+    volume: 1
+    pitchVariation: 0
+    minInterval: 0
+  victory:
+    clips:
+    - {fileID: 8300000, guid: 57471a715b5df80489d87cfb2af7e30b, type: 3}
+    volume: 1
+    pitchVariation: 0
+    minInterval: 0
+  sfxVoices: 16

@@ -4,6 +4,8 @@
         <ui:VisualElement class="panel">
             <ui:Label class="title" text="PAUSED" />
             <ui:Button name="resume-button" class="button primary" text="Resume" />
+            <ui:Slider name="music-slider" label="Music" class="volume" />
+            <ui:Slider name="sfx-slider" label="Sounds" class="volume" />
             <ui:Button name="menu-button" class="button" text="Main Menu" />
         </ui:VisualElement>
     </ui:VisualElement>

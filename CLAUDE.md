@@ -39,6 +39,7 @@ Assets/
     Scripts/
       Core/       (GameEvents, ObjectPools, Health, StatusEffects, Layers, interfaces)
       Arena/      (ArenaBounds, CameraFollow)
+      Audio/      (AudioManager, AudioData, VolumeSettings)
       Player/
       Weapons/
       Enemies/
