@@ -14,3 +14,23 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 | [x] | ChainLink | 8x8 | - | Center | Chain weapon and its tiled strike line |
 | [x] | SoulBolt | 8x8 | Idle | Center | SoulProjectile (Malicious Spirit, boss fan) |
 | [x] | Possessed | 24x24 | Fly, Death | Center | Possessed variant |
+
+## Залишилось
+
+- [ ] **PossessedReaper.aseprite**: 64x64, теги Idle (4), Swing (4–6), Dash (2–3).
+      Pivot Bottom Center. Старший Жнець, "розтягнутий" душами; кольоровий
+      (не фарбується), з відблисками душ п'яти кольорів у плащі.
+- [ ] **UI_Icons.aseprite**: по 16x16, Import Mode Individual Sprites, Pivot Center.
+      Серце, огонек, іконки 5 видів зброї (LongScythe, ThrowingScythe, Fireball,
+      Chain, Lamp) для карток магазину й поля Icon у WeaponData.
+
+### Арена
+
+Через Aseprite MCP, сітка 16x16, PPU 16, Individual Sprites:
+
+- [ ] Плити підлоги ×4 (безшовні, тайлинг), край/обрив ×2–3
+- [ ] Тріщини зі свіченням ×2, кості, мох
+- [ ] Надгробки ×2, сухе дерево, свічка (2–3 кадри)
+- [ ] Текстура туману 64x64, безшовна
+
+Палітра арени темна (фон #2B2B35 і темніше), щоб душі й зброя виділялися.
