@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Possessed Reaper
   prefab: {fileID: 6302515895804482769, guid: 7b3f233776b95324ea546e0b35eb881c, type: 3}
   color: {r: 0.4, g: 1, b: 0.45, a: 1}
+  glowIntensity: 1.5
+  glowRadius: 5
   maxHealth: 1500
   moveSpeed: 1.5
   damage: 8

@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: Fugitive
   prefab: {fileID: 1339703940455773301, guid: 297eb3d9854fdc34aae30da9e2d08934, type: 3}
   color: {r: 1, g: 0.25, b: 0.25, a: 1}
+  glowIntensity: 1.2
+  glowRadius: 2
   maxHealth: 6
   moveSpeed: 4
   damage: 0

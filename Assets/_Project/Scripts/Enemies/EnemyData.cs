@@ -16,6 +16,10 @@ namespace ReaperAndSouls.Enemies
         [SerializeField] private Soul prefab;
         [Tooltip("Tint of the white sprite. Alpha < 1 makes the soul semi-transparent.")]
         [SerializeField] private Color color = Color.white;
+        [Tooltip("Intensity of the soul's Light 2D (its color is the soul color).")]
+        [SerializeField, Min(0f)] private float glowIntensity = 1f;
+        [Tooltip("Outer radius of the soul's Light 2D, in units.")]
+        [SerializeField, Min(0f)] private float glowRadius = 2f;
 
         [Header("Stats")]
         [SerializeField, Min(1f)] private float maxHealth = 10f;
@@ -57,6 +61,8 @@ namespace ReaperAndSouls.Enemies
         public string DisplayName => displayName;
         public Soul Prefab => prefab;
         public Color Color => color;
+        public float GlowIntensity => glowIntensity;
+        public float GlowRadius => glowRadius;
         public float MaxHealth => maxHealth;
         public float MoveSpeed => moveSpeed;
         public float Damage => damage;
