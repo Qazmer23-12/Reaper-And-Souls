@@ -81,7 +81,7 @@ namespace ReaperAndSouls.Arena.EditorTools
         }
 
         // The grid sits at the arena center, so cells span -size/2 .. size/2.
-        private static BoundsInt ArenaCells(Vector2 size)
+        internal static BoundsInt ArenaCells(Vector2 size)
         {
             var origin = new Vector3Int(Mathf.FloorToInt(-size.x * 0.5f), Mathf.FloorToInt(-size.y * 0.5f), 0);
             var cells = new Vector3Int(Mathf.CeilToInt(size.x), Mathf.CeilToInt(size.y), 1);
@@ -202,7 +202,7 @@ namespace ReaperAndSouls.Arena.EditorTools
             return DamagedWeight;
         }
 
-        private static void ShowError(string message) =>
-            EditorUtility.DisplayDialog("Build Arena Floor", message, "OK");
+        internal static void ShowError(string message) =>
+            EditorUtility.DisplayDialog("Arena Builder", message, "OK");
     }
 }

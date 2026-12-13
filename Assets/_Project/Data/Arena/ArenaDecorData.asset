@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2efda7075f2143fd83e87a7501355fdc, type: 3}
+  m_Name: ArenaDecorData
+  m_EditorClassIdentifier: 
+  seed: 1
+  edgeBand: 2
+  nearEdgeBand: 5
+  spacing: 1
+  jitterPixels: 3
+  pixelsPerUnit: 16
+  flatSortingOrder: -9
+  tallSortingOrder: -8
+  frameTime: 0.15
+  groups:
+  - name: Tombs
+    sprites:
+    - {fileID: 21300218, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300220, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 0
+    count: 6
+    zone: 0
+    footprint: {x: 1, y: 2}
+    tall: 1
+    allowFlip: 0
+    hasLight: 0
+    lightColor: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+    lightIntensity: 0.5
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0}
+  - name: Trees
+    sprites:
+    - {fileID: 21300222, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 0
+    count: 2
+    zone: 0
+    footprint: {x: 2, y: 2}
+    tall: 1
+    allowFlip: 0
+    hasLight: 0
+    lightColor: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+    lightIntensity: 0.5
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0}
+  - name: Candles Edge
+    sprites:
+    - {fileID: 21300212, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300214, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300216, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 1
+    count: 8
+    zone: 0
+    footprint: {x: 1, y: 1}
+    tall: 1
+    allowFlip: 0
+    hasLight: 1
+    lightColor: {r: 1.0000, g: 0.6902, b: 0.3765, a: 1}
+    lightIntensity: 0.6
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0.6}
+  - name: Candles Near Edge
+    sprites:
+    - {fileID: 21300212, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300214, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300216, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 1
+    count: 3
+    zone: 1
+    footprint: {x: 1, y: 1}
+    tall: 1
+    allowFlip: 0
+    hasLight: 1
+    lightColor: {r: 1.0000, g: 0.6902, b: 0.3765, a: 1}
+    lightIntensity: 0.6
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0.6}
+  - name: Glowing Cracks
+    sprites:
+    - {fileID: 21300200, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300202, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 0
+    count: 5
+    zone: 2
+    footprint: {x: 1, y: 1}
+    tall: 0
+    allowFlip: 1
+    hasLight: 1
+    lightColor: {r: 0.3608, g: 1.0000, b: 0.5412, a: 1}
+    lightIntensity: 0.4
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0}
+  - name: Moss
+    sprites:
+    - {fileID: 21300208, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300210, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 0
+    count: 6
+    zone: 2
+    footprint: {x: 1, y: 1}
+    tall: 0
+    allowFlip: 1
+    hasLight: 0
+    lightColor: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+    lightIntensity: 0.5
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0}
+  - name: Bones
+    sprites:
+    - {fileID: 21300204, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    - {fileID: 21300206, guid: 09e5c075fc6943cc832dc96889289a66, type: 3}
+    animated: 0
+    count: 5
+    zone: 2
+    footprint: {x: 1, y: 1}
+    tall: 0
+    allowFlip: 0
+    hasLight: 0
+    lightColor: {r: 1.0000, g: 1.0000, b: 1.0000, a: 1}
+    lightIntensity: 0.5
+    lightRadius: 1
+    lightOffset: {x: 0, y: 0}

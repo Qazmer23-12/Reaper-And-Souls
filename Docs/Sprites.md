@@ -30,8 +30,9 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 
 - [x] Плити підлоги ×7: джерело ArenaTiles.aseprite (шар = плита), у гру йде ArenaFloor.png 112x16 (нарізка Floor_1…7; після правок у .aseprite перезібрати смужку); FloorTile.asset — WeightedRandomTile
 - [x] Край/обрив ×8: джерело ArenaEdges.aseprite (шар = тайл), у гру йде ArenaEdges.png 128x16 (Edge_Top/Bottom/Left/Right, Corner_TL/TR/BL/BR); тайли в Data/Arena/Edges, ставить Build Arena Floor
-- [ ] Тріщини зі свіченням ×2, кості, мох
-- [ ] Надгробки ×2, сухе дерево, свічка (2–3 кадри)
+- [x] Декор ×12: джерело ArenaDecor.aseprite (шар = елемент), у гру йде ArenaDecor.png 144x48:
+      Crack_Glow_1/2, Bone_1/2, Moss_1/2, Candle_1..3 (кадри), Tomb_1/2 (16x24), Tree (32x32).
+      Розставляє Tools → Build Arena Decor за Data/Arena/ArenaDecorData.asset
 - [ ] Текстура туману 64x64, безшовна
 
 Палітра арени темна (фон #2B2B35 і темніше), щоб душі й зброя виділялися.
