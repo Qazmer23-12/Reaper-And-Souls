@@ -16,11 +16,10 @@ Files in this folder:
 | Release status | Released |
 | Pricing | $0 or donate |
 | Genre | Action |
-| Tags | `survivors-like`, `arena-shooter`, `roguelite`, `pixel-art`, `top-down`, `bullet-hell`, `auto-battler`, `dark`, `singleplayer`, `unity` |
-| Input | Keyboard, Gamepad |
+| Tags | `survivors-like`, `arena-shooter`, `roguelite`, `pixel-art`, `top-down`, `survival`, `bullet-heaven`, `dark`, `singleplayer`, `unity` |
+| Input | Keyboard, Mouse |
 | Average session | About half an hour |
 | Languages | English |
-| Accessibility | Can be played with one hand (movement only) |
 
 ## AI disclosure (do not forget)
 
@@ -64,15 +63,15 @@ You are a novice Reaper on your first shift, and the souls have escaped. Catch t
 - **5 kinds of souls:** green wanderers that swarm, red fugitives that run, blue malicious spirits that shoot, grey possessed that split apart, and lilac ghosts that turn intangible.
 - **Up to 6 weapon slots** and a shop of stat items (attack speed, damage, armour, pickup range, crits and more).
 - **A three-phase boss fight** with sweeps, dashes, soul volleys and copies of itself.
-- Hand-drawn pixel art and glowing 2D lighting.
+- Pixel art and glowing 2D lighting.
 
 ### Controls
 
-| Action | Keyboard | Gamepad |
-| --- | --- | --- |
-| Move | WASD / Arrow keys | Left stick |
-| Pause | Esc / P | Start |
-| Menus | Mouse | |
+| Action | Input |
+| --- | --- |
+| Move | WASD / Arrow keys |
+| Pause | Esc / P |
+| Menus | Mouse |
 
 ### Notes
 
