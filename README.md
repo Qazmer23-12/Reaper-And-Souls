@@ -8,6 +8,8 @@ A survivors-like arena game in the spirit of Brotato: you only move, and every w
 
 **▶ Play it on itch.io (browser or Windows): https://qazmer.itch.io/reaper-and-souls**
 
+**⬇ Download for Windows:** [GitHub Release v1.0](https://github.com/Qazmer23-12/Reaper-And-Souls/releases/tag/v1.0) (extract the zip and run `ReaperAndSouls.exe`)
+
 | Wave 13 | Boss: the Possessed Reaper |
 | --- | --- |
 | ![Wave 13: the Reaper surrounded by souls](Docs/itch/Screenshot_3.png) | ![Wave 20: boss fight with the Possessed Reaper](Docs/itch/Screenshot_1.png) |
