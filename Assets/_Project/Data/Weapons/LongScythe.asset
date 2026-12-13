@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LongScythe
   m_EditorClassIdentifier: 
   displayName: Long Scythe
-  icon: {fileID: 0}
+  icon: {fileID: 21300404, guid: 7c2d9e4f1a6b4c3d8e5f0a1b2c3d4e5f, type: 3}
   prefab: {fileID: 8031416571372008227, guid: 1e930fccf225bf54a9c840dc2cd840a3, type: 3}
   basePrice: 15
   attackSound:

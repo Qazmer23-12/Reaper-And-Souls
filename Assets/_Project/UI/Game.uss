@@ -92,7 +92,17 @@
     color: rgb(255, 255, 255);
 }
 
-.wisps { font-size: 30px; color: rgb(220, 255, 228); margin-top: 8px; -unity-font-style: bold; }
+.wisps { font-size: 30px; color: rgb(220, 255, 228); -unity-font-style: bold; }
+
+/* Pixel icons from UI_Icons.png (16x16, shown at whole multiples so pixels stay crisp) */
+.icon { width: 48px; height: 48px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
+.icon.small { width: 32px; height: 32px; }
+.icon-heart { background-image: url("project://database/Assets/_Project/Art/UI_Icons.png?fileID=21300400&guid=7c2d9e4f1a6b4c3d8e5f0a1b2c3d4e5f&type=3#UI_Heart"); }
+.icon-wisp { background-image: url("project://database/Assets/_Project/Art/UI_Icons.png?fileID=21300402&guid=7c2d9e4f1a6b4c3d8e5f0a1b2c3d4e5f&type=3#UI_Wisp"); }
+.icon-row { flex-direction: row; align-items: center; }
+.icon-row > .icon { margin-right: 8px; }
+.hud-side > .icon-row { margin-bottom: 8px; }
+.hud-side .bar { flex-grow: 1; }
 .wave { font-size: 36px; color: rgb(225, 255, 232); -unity-font-style: bold; }
 .timer { font-size: 48px; color: rgb(255, 255, 255); -unity-font-style: bold; }
 
@@ -144,6 +154,9 @@
 .card-type { font-size: 18px; color: rgb(140, 150, 190); }
 .card-desc { font-size: 20px; color: rgb(220, 222, 240); white-space: normal; flex-grow: 1; margin-top: 8px; }
 .card-price { font-size: 24px; color: rgb(220, 255, 228); -unity-font-style: bold; }
+.card-header { flex-direction: row; align-items: center; }
+.card-header > .icon { margin-right: 10px; }
+.card-header > .card-name { flex-shrink: 1; }
 .card-buttons { flex-direction: row; }
 
 .shop-actions { flex-direction: row; }
@@ -153,6 +166,7 @@
 .weapons { flex-direction: row; flex-wrap: wrap; }
 .weapon-row { flex-direction: row; align-items: center; width: 33%; }
 .weapon-name { font-size: 20px; color: rgb(230, 232, 250); width: 190px; }
+.weapon-row > .icon { margin-right: 6px; }
 .stats { font-size: 18px; color: rgb(200, 205, 225); white-space: normal; margin-bottom: 10px; }
 
 /* Volume sliders (pause menu, main menu) */

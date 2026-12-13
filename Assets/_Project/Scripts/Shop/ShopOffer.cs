@@ -1,4 +1,5 @@
 using ReaperAndSouls.Weapons;
+using UnityEngine;
 
 namespace ReaperAndSouls.Shop
 {
@@ -21,6 +22,8 @@ namespace ReaperAndSouls.Shop
 
         public bool IsWeapon => Weapon != null;
         public int BasePrice => IsWeapon ? Weapon.BasePrice * Level : Item.BasePrice;
+        /// <summary>Card icon; null if the item has none.</summary>
+        public Sprite Icon => IsWeapon ? Weapon.Icon : Item.Icon;
         public string Name => IsWeapon ? $"{Weapon.DisplayName} {WeaponData.LevelName(Level)}" : Item.DisplayName;
         public string Description => IsWeapon
             ? $"Weapon: {Weapon.GetDamage(Level):0.#} dmg, {Weapon.GetCooldown(Level):0.##}s, range {Weapon.Range:0.#}"

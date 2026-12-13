@@ -63,7 +63,7 @@ namespace ReaperAndSouls.UI
 
             bool wasHidden = !IsVisible;
             title.text = $"SHOP - NEXT WAVE {shop.Wave}";
-            wispsLabel.text = $"Wisps: {wallet.Amount}";
+            wispsLabel.text = wallet.Amount.ToString();
             rerollButton.text = $"Reroll ({shop.RerollCost})";
             rerollButton.SetEnabled(wallet.Amount >= shop.RerollCost);
             potionButton.text = $"Healing Potion +50% ({shop.PotionPrice})";
@@ -86,10 +86,21 @@ namespace ReaperAndSouls.UI
             card.EnableInClassList("locked", offer.IsLocked);
             card.EnableInClassList("sold", offer.IsSold);
 
-            card.Add(CreateLabel(offer.IsSold ? "SOLD" : offer.Name, "card-name"));
+            var header = new VisualElement();
+            header.AddToClassList("card-header");
+            if (!offer.IsSold && offer.Icon != null) header.Add(CreateIcon(offer.Icon, false));
+            header.Add(CreateLabel(offer.IsSold ? "SOLD" : offer.Name, "card-name"));
+            card.Add(header);
             card.Add(CreateLabel(offer.IsWeapon ? "Weapon" : "Item", "card-type"));
             card.Add(CreateLabel(offer.IsSold ? "" : offer.Description, "card-desc"));
-            card.Add(CreateLabel(offer.IsSold ? "" : $"{shop.GetPrice(offer)} wisps", "card-price"));
+            var price = new VisualElement();
+            price.AddToClassList("icon-row");
+            if (!offer.IsSold)
+            {
+                price.Add(CreateIcon(null, true, "icon-wisp"));
+                price.Add(CreateLabel(shop.GetPrice(offer).ToString(), "card-price"));
+            }
+            card.Add(price);
 
             var buttons = new VisualElement();
             buttons.AddToClassList("card-buttons");
@@ -107,6 +118,7 @@ namespace ReaperAndSouls.UI
         {
             var row = new VisualElement();
             row.AddToClassList("weapon-row");
+            if (weapon.Data.Icon != null) row.Add(CreateIcon(weapon.Data.Icon, true));
             row.Add(CreateLabel($"{weapon.Data.DisplayName} {WeaponData.LevelName(weapon.Level)}", "weapon-name"));
             row.Add(CreateButton($"Sell ({shop.GetSellPrice(weapon)})", () => shop.Sell(weapon)));
             return row;
@@ -125,6 +137,17 @@ namespace ReaperAndSouls.UI
             var label = new Label(text);
             label.AddToClassList(className);
             return label;
+        }
+
+        /// <summary>Pixel icon: from a sprite, or from a USS class such as icon-wisp.</summary>
+        private static VisualElement CreateIcon(Sprite sprite, bool small, string className = null)
+        {
+            var icon = new VisualElement();
+            icon.AddToClassList("icon");
+            icon.EnableInClassList("small", small);
+            if (className != null) icon.AddToClassList(className);
+            if (sprite != null) icon.style.backgroundImage = new StyleBackground(sprite);
+            return icon;
         }
 
         private static Button CreateButton(string text, System.Action onClick)

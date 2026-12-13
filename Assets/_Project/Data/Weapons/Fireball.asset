@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fireball
   m_EditorClassIdentifier: 
   displayName: Purple Fireball
-  icon: {fileID: 0}
+  icon: {fileID: 21300408, guid: 7c2d9e4f1a6b4c3d8e5f0a1b2c3d4e5f, type: 3}
   prefab: {fileID: -4780401402117846372, guid: 26c18204d2950f04b8a93345a3469aa5, type: 3}
   basePrice: 18
   attackSound:

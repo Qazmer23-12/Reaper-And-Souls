@@ -4,7 +4,10 @@
         <ui:VisualElement class="panel shop-panel">
             <ui:VisualElement class="shop-header">
                 <ui:Label name="shop-title" class="title" text="SHOP" />
-                <ui:Label name="shop-wisps" class="wisps" text="Wisps: 0" />
+                <ui:VisualElement class="icon-row">
+                    <ui:VisualElement class="icon icon-wisp" />
+                    <ui:Label name="shop-wisps" class="wisps" text="0" />
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="offers" class="offers" />
             <ui:VisualElement class="shop-actions">

@@ -15,16 +15,23 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 | [x] | SoulBolt | 8x8 | Idle | Center | SoulProjectile (Malicious Spirit, boss fan) |
 | [x] | Possessed | 24x24 | Fly, Death | Center | Possessed variant |
 | [x] | PossessedReaper | 64x64 | Idle, Swing, Dash | Bottom Center | Boss: PNG strip `PossessedReaper.png` (12 full 64x64 frames, hand-sliced), clips and controller in `Art/PossessedReaper/`; collider offset to the body |
+| [x] | UI_Icons | 7 x 16x16 | - | Center | PNG strip `UI_Icons.png`, hand-sliced: UI_Heart, UI_Wisp (HUD, shop via Game.uss), UI_LongScythe, UI_ThrowingScythe, UI_Fireball, UI_Chain, UI_Lamp (WeaponData Icon) |
 
-## Залишилось
+All sprites are done (art pass finished before stage 8).
 
-- [ ] **UI_Icons.aseprite**: по 16x16, Import Mode Individual Sprites, Pivot Center.
-      Серце, огонек, іконки 5 видів зброї (LongScythe, ThrowingScythe, Fireball,
-      Chain, Lamp) для карток магазину й поля Icon у WeaponData.
+## PNG strips (when the Aseprite Importer is not used)
 
-### Арена
+The Aseprite Importer turned out unreliable here (Sprite Sheet mode made no sprites,
+Animated Sprite mode trimmed frames and kept stale frame data). So the arena, boss and
+UI icons go into the game as PNG strips exported from the `.aseprite` source, sliced by
+hand in the `.png.meta` (fixed rects, explicit internalIDs). The `.aseprite` file is only
+the source (texture-only import). **After editing a source, export its PNG strip again**
+with the same layout, so the slicing and references stay valid.
+The boss animation clips and controller (`Art/PossessedReaper/`) reference those sprites.
 
-Через Aseprite MCP, сітка 16x16, PPU 16, Individual Sprites:
+## Арена
+
+Через Aseprite MCP, сітка 16x16, PPU 16:
 
 - [x] Плити підлоги ×7: джерело ArenaTiles.aseprite (шар = плита), у гру йде ArenaFloor.png 112x16 (нарізка Floor_1…7; після правок у .aseprite перезібрати смужку); FloorTile.asset — WeightedRandomTile
 - [x] Край/обрив ×8: джерело ArenaEdges.aseprite (шар = тайл), у гру йде ArenaEdges.png 128x16 (Edge_Top/Bottom/Left/Right, Corner_TL/TR/BL/BR); тайли в Data/Arena/Edges, ставить Build Arena Floor

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Chain
   m_EditorClassIdentifier: 
   displayName: Chain
-  icon: {fileID: 0}
+  icon: {fileID: 21300410, guid: 7c2d9e4f1a6b4c3d8e5f0a1b2c3d4e5f, type: 3}
   prefab: {fileID: 7413729933912443895, guid: a236a480240a9bb41b0837ce4b01ea1a, type: 3}
   basePrice: 14
   attackSound:
