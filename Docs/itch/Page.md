@@ -14,13 +14,17 @@ Files in this folder:
 | Classification | Games |
 | Kind of project | HTML (play in browser) + downloadable Windows build |
 | Release status | Released |
-| Pricing | No payments (or "$0 or donate") |
+| Pricing | $0 or donate |
 | Genre | Action |
 | Tags | `survivors-like`, `arena-shooter`, `roguelite`, `pixel-art`, `top-down`, `bullet-hell`, `auto-battler`, `dark`, `singleplayer`, `unity` |
 | Input | Keyboard, Gamepad |
 | Average session | About half an hour |
 | Languages | English |
 | Accessibility | Can be played with one hand (movement only) |
+
+## AI disclosure (do not forget)
+
+Part of the art and audio was made with AI tools. On the Edit game page, in the **AI generation disclosure** section, choose **Yes** and tick the kinds of content that apply (Graphics, Sound). The credits line in the description says the same.
 
 ## Uploads
 
@@ -75,7 +79,11 @@ You are a novice Reaper on your first shift, and the souls have escaped. Catch t
 - The browser version needs a click before sound can play.
 - Your volume settings are saved between sessions.
 
-Made with Unity by Qazmer.
+### Credits
+
+- Designed and directed by Qazmer; some art and audio created with AI tools.
+- Music & SFX: procedurally synthesized.
+- Made with Unity.
 
 ---
 
