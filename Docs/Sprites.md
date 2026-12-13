@@ -33,6 +33,7 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 - [x] Декор ×12: джерело ArenaDecor.aseprite (шар = елемент), у гру йде ArenaDecor.png 144x48:
       Crack_Glow_1/2, Bone_1/2, Moss_1/2, Candle_1..3 (кадри), Tomb_1/2 (16x24), Tree (32x32).
       Розставляє Tools → Build Arena Decor за Data/Arena/ArenaDecorData.asset
-- [ ] Текстура туману 64x64, безшовна
+- [x] Текстура туману 64x64, безшовна: джерело ArenaFog.aseprite, у гру йде ArenaFog.png (Repeat);
+      шейдер ArenaFog.shader, налаштування Data/Arena/FogData.asset, компонент ArenaFog
 
 Палітра арени темна (фон #2B2B35 і темніше), щоб душі й зброя виділялися.
