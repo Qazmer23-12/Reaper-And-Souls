@@ -28,7 +28,8 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 
 Через Aseprite MCP, сітка 16x16, PPU 16, Individual Sprites:
 
-- [ ] Плити підлоги ×4 (безшовні, тайлинг), край/обрив ×2–3
+- [x] Плити підлоги ×7: джерело ArenaTiles.aseprite (шар = плита), у гру йде ArenaFloor.png 112x16 (нарізка Floor_1…7; після правок у .aseprite перезібрати смужку); FloorTile.asset — WeightedRandomTile
+- [ ] Край/обрив ×2–3
 - [ ] Тріщини зі свіченням ×2, кості, мох
 - [ ] Надгробки ×2, сухе дерево, свічка (2–3 кадри)
 - [ ] Текстура туману 64x64, безшовна
