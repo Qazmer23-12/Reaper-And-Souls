@@ -8,7 +8,7 @@ namespace ReaperAndSouls.Enemies
     {
         protected override bool TryAttack()
         {
-            Collider2D hit = Physics2D.OverlapCircle(transform.position, Soul.Radius, Layers.PlayerMask);
+            Collider2D hit = Physics2D.OverlapCircle(Soul.Center, Soul.Radius, Layers.PlayerMask);
             if (hit == null || !hit.TryGetComponent(out IDamageable player) || !player.IsAlive) return false;
 
             player.TakeDamage(Soul.Damage, false);

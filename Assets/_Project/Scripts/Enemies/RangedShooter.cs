@@ -20,7 +20,7 @@ namespace ReaperAndSouls.Enemies
         {
             if (!PlayerLocator.Exists) return false;
 
-            Vector2 toPlayer = PlayerLocator.Position - (Vector2)transform.position;
+            Vector2 toPlayer = PlayerLocator.Position - Soul.Center;
             if (toPlayer.magnitude > Soul.Data.AttackRange) return false;
 
             int count = Soul.Data.ProjectilesPerShot;
@@ -35,7 +35,7 @@ namespace ReaperAndSouls.Enemies
 
         private void Fire(Vector2 direction)
         {
-            Projectile projectile = ObjectPools.Spawn(Soul.Data.Projectile, transform.position, Quaternion.identity);
+            Projectile projectile = ObjectPools.Spawn(Soul.Data.Projectile, Soul.Center, Quaternion.identity);
             projectile.Launch(new ProjectileLaunch
             {
                 Direction = direction,

@@ -19,6 +19,8 @@ namespace ReaperAndSouls.Boss
         [SerializeField, Min(0f)] private float sweepWarningTime = 0.8f;
         [Tooltip("Sweep damage = soul damage x this value.")]
         [SerializeField, Min(0f)] private float sweepDamageMultiplier = 2f;
+        [Tooltip("Seconds from the start of the Swing animation to its strike frame, so the strike lands with the hit.")]
+        [SerializeField, Min(0f)] private float sweepAnimationLead = 0.22f;
 
         [Header("Summon")]
         [SerializeField] private EnemyData summonSoul;
@@ -54,6 +56,7 @@ namespace ReaperAndSouls.Boss
         public float SweepArc => sweepArc;
         public float SweepWarningTime => sweepWarningTime;
         public float SweepDamageMultiplier => sweepDamageMultiplier;
+        public float SweepAnimationLead => sweepAnimationLead;
         public EnemyData SummonSoul => summonSoul;
         public int SummonMin => summonMin;
         public int SummonMax => summonMax;

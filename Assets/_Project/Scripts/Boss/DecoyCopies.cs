@@ -21,7 +21,7 @@ namespace ReaperAndSouls.Boss
         {
             if (boss.DecoySoul == null) return false;
 
-            Vector2 center = transform.position;
+            Vector2 center = Soul.Center;
             float startAngle = Random.value * 360f;
             for (int i = 0; i < boss.DecoyCount; i++)
             {

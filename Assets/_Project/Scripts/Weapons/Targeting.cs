@@ -52,7 +52,7 @@ namespace ReaperAndSouls.Weapons
             foreach (Collider2D collider in colliders)
             {
                 if (!collider.TryGetComponent(out IDamageable damageable) || !damageable.IsAlive) continue;
-                results.Add(new Target(damageable, collider.transform));
+                results.Add(new Target(damageable, collider));
             }
         }
     }

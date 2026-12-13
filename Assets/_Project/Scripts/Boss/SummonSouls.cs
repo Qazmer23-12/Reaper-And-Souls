@@ -22,7 +22,7 @@ namespace ReaperAndSouls.Boss
             if (boss.SummonSoul == null) return false;
 
             int count = Random.Range(boss.SummonMin, boss.SummonMax + 1);
-            Vector2 center = transform.position;
+            Vector2 center = Soul.Center;
             float distance = Soul.Radius + 0.5f;
             for (int i = 0; i < count; i++)
             {

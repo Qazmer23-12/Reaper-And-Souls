@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using ReaperAndSouls.Core;
 using ReaperAndSouls.Enemies;
@@ -16,6 +17,11 @@ namespace ReaperAndSouls.Boss
         private Rigidbody2D body;
         private SoulMovement movement;
         private bool dashing;
+
+        /// <summary>Raised when the boss starts moving along the dash line.</summary>
+        public event Action<Vector2> DashStarted;
+        /// <summary>Raised when the dash ends or is interrupted.</summary>
+        public event Action DashFinished;
 
         protected override float Cooldown => boss.DashCooldown;
 
@@ -46,11 +52,12 @@ namespace ReaperAndSouls.Boss
             movement.enabled = false; // stand still during the warning, then move only by the dash
             body.linearVelocity = Vector2.zero;
 
-            Vector2 start = body.position;
+            Vector2 start = Soul.Center;
             Vector2 direction = (PlayerLocator.Position - start).normalized;
             warningLine.DrawLine(start, start + direction * boss.DashDistance, boss.DashWarningTime);
             yield return new WaitForSeconds(boss.DashWarningTime);
 
+            DashStarted?.Invoke(direction);
             float duration = boss.DashDistance / boss.DashSpeed;
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.fixedDeltaTime)
             {
@@ -65,6 +72,7 @@ namespace ReaperAndSouls.Boss
             body.linearVelocity = Vector2.zero;
             movement.enabled = true;
             dashing = false;
+            DashFinished?.Invoke();
         }
     }
 }

@@ -314,6 +314,114 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Weapons.AttackShape
   visibleTime: 0.12
   persistent: 0
+--- !u!1 &7115729618795297643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6925371453972802889}
+  - component: {fileID: 9118722901993155020}
+  m_Layer: 7
+  m_Name: EyeLight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6925371453972802889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7115729618795297643}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5394589602891961184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9118722901993155020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7115729618795297643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 4857364501709717615
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.23921569, b: 0.43137255, a: 1}
+  m_Intensity: 0.8
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000i
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1.5
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4857364501709717615
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
+        m_Provider2DCache:
+          rid: 4857364501709717616
+    - rid: 4857364501709717616
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!1001 &40428363528936579
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -322,13 +430,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1092799122712712354, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_Radius
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1092799122712712354, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_Offset.y
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2168463187011624011, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6339003054512392274, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: glow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2578635552913355707, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300300, guid: 5b7c3e1a9d2f4e60a8c1f2b3d4e5a6b7, type: 3}
+    - target: {fileID: 3042287621446419137, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f1e78191ff2b4e48aad75f6e5b7000bf, type: 2}
     - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -370,6 +502,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6339003054512392274, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: flyState
+      value: Idle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6339003054512392274, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: deathState
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6339003054512392274, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      propertyPath: tintSprite
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       propertyPath: m_Name
       value: PossessedReaper
@@ -383,6 +527,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1501401847746182128}
+    - targetCorrespondingSourceObject: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6925371453972802889}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       insertIndex: -1
@@ -411,7 +558,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6040301474255697501}
+    - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 668617588683226965}
   m_SourcePrefab: {fileID: 100100000, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+--- !u!95 &3078141183216574018 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3042287621446419137, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+  m_PrefabInstance: {fileID: 40428363528936579}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5394589602891961184 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5355571367407914979, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
@@ -547,3 +702,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c671f309c2649878610d57c3eb35e47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Boss.DecoyCopies
+--- !u!114 &668617588683226965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6999870897417287995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5374c53b4b3556c45b48380a4a2d859b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Boss.BossAnimation
+  animator: {fileID: 3078141183216574018}
+  idleState: Idle
+  swingState: Swing
+  dashState: Dash

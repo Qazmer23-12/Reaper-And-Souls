@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using ReaperAndSouls.Core;
 using ReaperAndSouls.Enemies;
@@ -14,6 +15,9 @@ namespace ReaperAndSouls.Boss
 
         private BossData boss;
 
+        /// <summary>Raised when the warning appears: direction of the swing and seconds until the hit.</summary>
+        public event Action<Vector2, float> SweepStarted;
+
         protected override float Cooldown => boss.SweepCooldown;
 
         protected override void Awake()
@@ -27,16 +31,17 @@ namespace ReaperAndSouls.Boss
         protected override bool TryAttack()
         {
             if (!PlayerLocator.Exists) return false;
-            Vector2 toPlayer = PlayerLocator.Position - (Vector2)transform.position;
+            Vector2 toPlayer = PlayerLocator.Position - Soul.Center;
             if (toPlayer.magnitude > boss.SweepRange) return false;
 
-            StartCoroutine(Sweep(transform.position, toPlayer.normalized));
+            StartCoroutine(Sweep(Soul.Center, toPlayer.normalized));
             return true;
         }
 
         private IEnumerator Sweep(Vector2 origin, Vector2 direction)
         {
             zone.DrawArc(origin, boss.SweepRange, direction, boss.SweepArc, boss.SweepWarningTime);
+            SweepStarted?.Invoke(direction, boss.SweepWarningTime);
             yield return new WaitForSeconds(boss.SweepWarningTime);
 
             if (!PlayerLocator.TryGetDamageable(out IDamageable player)) yield break;

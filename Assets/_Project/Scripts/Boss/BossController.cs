@@ -63,7 +63,7 @@ namespace ReaperAndSouls.Boss
 
         private void OnDied()
         {
-            Vector2 center = transform.position;
+            Vector2 center = soul.Center;
             ReleaseSouls(center);
             GameEvents.RaiseBossDefeated(center);
         }
