@@ -83,6 +83,7 @@ You are a novice Reaper on your first shift, and the souls have escaped. Catch t
 - Designed and directed by Qazmer; some art and audio created with AI tools.
 - Music & SFX: procedurally synthesized.
 - Made with Unity.
+- Source code: [github.com/Qazmer23-12/Reaper-And-Souls](https://github.com/Qazmer23-12/Reaper-And-Souls)
 
 ---
 
