@@ -16,6 +16,7 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 | [x] | Possessed | 24x24 | Fly, Death | Center | Possessed variant |
 | [x] | PossessedReaper | 64x64 | Idle, Swing, Dash | Bottom Center | Boss: PNG strip `PossessedReaper.png` (12 full 64x64 frames, hand-sliced), clips and controller in `Art/PossessedReaper/`; collider offset to the body |
 | [x] | UI_Icons | 7 x 16x16 | - | Center | PNG strip `UI_Icons.png`, hand-sliced: UI_Heart, UI_Wisp (HUD, shop via Game.uss), UI_LongScythe, UI_ThrowingScythe, UI_Fireball, UI_Chain, UI_Lamp (WeaponData Icon) |
+| [x] | GameIcon | 32x32 (PNG 256x256, x8) | - | - | Application icon, set by Tools → Apply Release Settings |
 
 All sprites are done (art pass finished before stage 8).
 
