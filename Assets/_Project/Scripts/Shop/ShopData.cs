@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ReaperAndSouls.Weapons;
 using UnityEngine;
@@ -14,6 +15,12 @@ namespace ReaperAndSouls.Shop
         [SerializeField] private List<WeaponData> weapons = new();
         [Tooltip("Chance that an offer is a weapon instead of an item.")]
         [SerializeField, Range(0f, 1f)] private float weaponOfferChance = 0.35f;
+        [Tooltip("From fromWave on, a weapon offer rolls chance to come at this level; the highest successful level wins.")]
+        [SerializeField] private List<WeaponLevelChance> weaponLevelChances = new()
+        {
+            new WeaponLevelChance { fromWave = 6, level = 2, chance = 0.3f },
+            new WeaponLevelChance { fromWave = 12, level = 3, chance = 0.2f }
+        };
 
         [Header("Prices")]
         [Tooltip("Price growth per wave: 0.1 = +10% of the base price per wave.")]
@@ -45,13 +52,33 @@ namespace ReaperAndSouls.Shop
 
         public int GetPotionPrice(int wave) => Mathf.RoundToInt(potionBasePrice + potionPricePerWave * (wave - 1));
 
-        /// <summary>A new random offer: a level I weapon or an item.</summary>
-        public ShopOffer CreateRandomOffer()
+        /// <summary>A new random offer for the given wave: a weapon (level by weaponLevelChances) or an item.</summary>
+        public ShopOffer CreateRandomOffer(int wave)
         {
-            bool weapon = weapons.Count > 0 && (items.Count == 0 || Random.value < weaponOfferChance);
+            bool weapon = weapons.Count > 0 && (items.Count == 0 || UnityEngine.Random.value < weaponOfferChance);
             return weapon
-                ? new ShopOffer(weapons[Random.Range(0, weapons.Count)], 1)
-                : new ShopOffer(items[Random.Range(0, items.Count)]);
+                ? new ShopOffer(weapons[UnityEngine.Random.Range(0, weapons.Count)], RollWeaponLevel(wave))
+                : new ShopOffer(items[UnityEngine.Random.Range(0, items.Count)]);
+        }
+
+        // The highest level whose wave is reached and whose chance succeeds; level I otherwise.
+        private int RollWeaponLevel(int wave)
+        {
+            int level = 1;
+            foreach (WeaponLevelChance entry in weaponLevelChances)
+            {
+                if (wave < entry.fromWave || entry.level <= level || UnityEngine.Random.value >= entry.chance) continue;
+                level = Mathf.Min(entry.level, WeaponData.MaxLevel);
+            }
+            return level;
+        }
+
+        [Serializable]
+        private struct WeaponLevelChance
+        {
+            [Min(1)] public int fromWave;
+            [Range(1, WeaponData.MaxLevel)] public int level;
+            [Range(0f, 1f)] public float chance;
         }
     }
 }

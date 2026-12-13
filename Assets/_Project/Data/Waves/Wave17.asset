@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Wave17
   m_EditorClassIdentifier: 
   duration: 54
-  spawnInterval: 0.99
+  spawnInterval: 2.04
   soulsPerSpawn: 4
-  healthMultiplier: 2.92
+  healthMultiplier: 2.65
   damageMultiplier: 2.28
   souls:
   - soul: {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}

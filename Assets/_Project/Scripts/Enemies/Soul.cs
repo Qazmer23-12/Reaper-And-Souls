@@ -47,6 +47,12 @@ namespace ReaperAndSouls.Enemies
         public bool IsDying { get; private set; }
         /// <summary>Collider radius in world units.</summary>
         public float Radius => circle.radius * transform.lossyScale.x;
+        /// <summary>Extra move speed factor (e.g. boss rage); reset to 1 on spawn.</summary>
+        public float MoveSpeedMultiplier { get; set; } = 1f;
+        /// <summary>Extra attack speed factor: attack cooldowns tick this much faster; reset to 1 on spawn.</summary>
+        public float AttackSpeedMultiplier { get; set; } = 1f;
+        /// <summary>Souls currently on the arena (any type, the boss included).</summary>
+        public static int ActiveCount { get; private set; }
         /// <summary>World center of the body (the collider), which may sit above the pivot (the boss has its pivot at the feet).</summary>
         public Vector2 Center => transform.TransformPoint(circle.offset);
 
@@ -68,6 +74,9 @@ namespace ReaperAndSouls.Enemies
 
         private void OnEnable()
         {
+            ActiveCount++;
+            MoveSpeedMultiplier = 1f;
+            AttackSpeedMultiplier = 1f;
             IsDying = false;
             body.simulated = true;
             if (animator != null) animator.Play(flyState, 0, 0f);
@@ -78,6 +87,7 @@ namespace ReaperAndSouls.Enemies
 
         private void OnDisable()
         {
+            ActiveCount--;
             health.Died -= OnDied;
             health.Damaged -= OnDamaged;
             GameEvents.WaveEnded -= OnWaveEnded;

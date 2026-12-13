@@ -36,3 +36,4 @@ MonoBehaviour:
   spawnWarningTime: 1
   spawnEdgeInset: 1
   shopDelay: 1.5
+  maxAliveSouls: 55

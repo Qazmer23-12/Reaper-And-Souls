@@ -70,6 +70,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
       insertIndex: -1
       addedObject: {fileID: -5494895137393636818}
+    - targetCorrespondingSourceObject: {fileID: 7037762958131783096, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3418846293105572913}
   m_SourcePrefab: {fileID: 100100000, guid: d60a9a0976569d34885d3c7ac0407ad0, type: 3}
 --- !u!1 &6183052797683289595 stripped
 GameObject:
@@ -100,3 +103,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 604cc42052cc406b8016daeadc738a46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Enemies.ContactDamage
+--- !u!114 &3418846293105572913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183052797683289595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe5a21f3870a4605aed435cf4d78261a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperAndSouls.Enemies.RangedShooter

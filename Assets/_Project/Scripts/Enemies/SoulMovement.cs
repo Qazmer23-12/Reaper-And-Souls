@@ -28,7 +28,7 @@ namespace ReaperAndSouls.Enemies
             }
 
             Vector2 direction = GetDirection(PlayerLocator.Position - Soul.Center);
-            body.linearVelocity = direction * (Soul.Data.MoveSpeed * status.SpeedMultiplier);
+            body.linearVelocity = direction * (Soul.Data.MoveSpeed * Soul.MoveSpeedMultiplier * status.SpeedMultiplier);
         }
 
         private void OnDisable() => body.linearVelocity = Vector2.zero;

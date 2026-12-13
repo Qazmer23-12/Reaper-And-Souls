@@ -19,18 +19,18 @@ MonoBehaviour:
   glowRadius: 3
   maxHealth: 40
   moveSpeed: 2
-  damage: 5
-  attackCooldown: 1
+  damage: 3
+  attackCooldown: 2.5
   currencyDrop: 1
   keepDistance: 5
   distanceTolerance: 1
   wanderInterval: 1.5
-  attackRange: 7
-  projectile: {fileID: 0}
-  projectileSpeed: 6
+  attackRange: 8
+  projectile: {fileID: 3753964928588040125, guid: 431fcdebe29747e4d8ead2e57ab50a57, type: 3}
+  projectileSpeed: 5.5
   projectileRange: 9
-  projectilesPerShot: 1
-  spreadAngle: 0
+  projectilesPerShot: 3
+  spreadAngle: 30
   splitInto: {fileID: 0}
   splitCount: 3
   phaseInterval: 4

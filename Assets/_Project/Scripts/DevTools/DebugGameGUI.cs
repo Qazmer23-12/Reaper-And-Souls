@@ -29,6 +29,12 @@ namespace ReaperAndSouls.DevTools
         private float bossMaxHealth;
         private int bossPhase;
 
+        // Only in the editor and development builds: release builds never show it.
+        private void Awake()
+        {
+            if (!Debug.isDebugBuild) enabled = false;
+        }
+
         private void OnEnable()
         {
             GameEvents.PlayerHealthChanged += OnHealthChanged;

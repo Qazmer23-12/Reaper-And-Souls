@@ -17814,24 +17814,24 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: startingWeapons.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: 'startingWeapons.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 732bcfd6e0b240daa8a5bbec3a45c01d, type: 2}
+      objectReference: {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
     - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: 'startingWeapons.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 970c329e66e64e4cab829594d6c9afee, type: 2}
+      objectReference: {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
     - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: 'startingWeapons.Array.data[3]'
       value: 
-      objectReference: {fileID: 11400000, guid: ba5346201b9347048567d920d2551724, type: 2}
+      objectReference: {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
     - target: {fileID: 6580029087189083320, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: 'startingWeapons.Array.data[4]'
       value: 
-      objectReference: {fileID: 11400000, guid: e1a720de55f64129b18e5e0733abc650, type: 2}
+      objectReference: {fileID: 11400000, guid: 0615e766f6ec474c8aeddee801140cad, type: 2}
     - target: {fileID: 8072341086137030762, guid: 9feab332c6c35324385d706542f4e577, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.01

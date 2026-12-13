@@ -26,6 +26,7 @@ namespace ReaperAndSouls.Waves
         public float TimeLeft => waveRunning ? waveTimer : 0f;
         private WaveData CurrentWave => sequence.Waves[waveIndex];
         private bool IsLastWave => waveIndex >= sequence.Waves.Count - 1;
+        private int FreeSoulSlots => sequence.MaxAliveSouls - Soul.ActiveCount - SpawnMarker.ActiveCount;
 
         private void OnEnable()
         {
@@ -49,7 +50,7 @@ namespace ReaperAndSouls.Waves
 
             waveTimer -= Time.deltaTime;
             spawnTimer -= Time.deltaTime;
-            if (spawnTimer <= 0f)
+            if (spawnTimer <= 0f && FreeSoulSlots > 0) // at the limit the spawn waits for free room
             {
                 SpawnGroup();
                 spawnTimer = CurrentWave.SpawnInterval;
@@ -81,7 +82,8 @@ namespace ReaperAndSouls.Waves
         private void SpawnGroup()
         {
             WaveData wave = CurrentWave;
-            for (int i = 0; i < wave.SoulsPerSpawn; i++)
+            int count = Mathf.Min(wave.SoulsPerSpawn, FreeSoulSlots);
+            for (int i = 0; i < count; i++)
             {
                 EnemyData soul = wave.PickSoul();
                 if (soul == null) continue;

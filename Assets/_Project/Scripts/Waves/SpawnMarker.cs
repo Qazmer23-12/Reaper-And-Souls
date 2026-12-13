@@ -17,12 +17,20 @@ namespace ReaperAndSouls.Waves
         private float damageMultiplier;
         private float timer;
 
+        /// <summary>Markers that will spawn a soul soon; counted towards the alive-souls limit.</summary>
+        public static int ActiveCount { get; private set; }
+
         private void Awake() => sprite = GetComponent<SpriteRenderer>();
 
-        private void OnEnable() => GameEvents.WaveEnded += OnWaveEnded;
+        private void OnEnable()
+        {
+            ActiveCount++;
+            GameEvents.WaveEnded += OnWaveEnded;
+        }
 
         private void OnDisable()
         {
+            ActiveCount--;
             GameEvents.WaveEnded -= OnWaveEnded;
             soul = null;
         }

@@ -25,7 +25,7 @@ MonoBehaviour:
   damage: 6
   cooldown: 1.2
   range: 6
-  damageGrowthPerLevel: 0.5
+  damageGrowthPerLevel: 0.8
   cooldownReductionPerLevel: 0.1
   projectile: {fileID: 8698998239172808784, guid: 2bb319248c4f7a749b61f2745335c597, type: 3}
   projectileSpeed: 12

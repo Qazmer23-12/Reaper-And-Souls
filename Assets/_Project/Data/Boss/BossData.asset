@@ -19,15 +19,31 @@ MonoBehaviour:
     startsAtHealth: 0.66
   - soulData: {fileID: 11400000, guid: 66a50f5936774e1e9b3d826b172e7e4c, type: 2}
     startsAtHealth: 0.33
-  sweepCooldown: 3.5
+  sweepCooldown: 3
   sweepRange: 4
   sweepArc: 140
   sweepWarningTime: 0.8
   sweepDamageMultiplier: 2
-  summonSoul: {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  sweepStrikes: 2
+  sweepFollowUpDelay: 0.35
+  sweepFollowUpWarningTime: 0.55
+  summonSouls:
+  - {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  - {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  - {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  - {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
+  - {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
+  - {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
+  - {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
+  - {fileID: 11400000, guid: 9cb0452dc106402fbe52329932a8dc41, type: 2}
+  - {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}
+  - {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}
+  - {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}
+  - {fileID: 11400000, guid: 2817536b63ea463c81ad17c8310ef013, type: 2}
   summonMin: 4
   summonMax: 6
   summonCooldown: 8
+  summonHealthMultiplier: 1
   dashCooldown: 3
   dashWarningTime: 0.6
   dashSpeed: 14
@@ -36,6 +52,9 @@ MonoBehaviour:
   decoyCount: 3
   decoySpread: 2.5
   decoyCooldown: 9
+  rageBelowHealth: 0.15
+  rageAttackSpeedBonus: 30
+  rageMoveSpeedBonus: 30
   burstCount: 40
   burstSpeedMin: 3
   burstSpeedMax: 9

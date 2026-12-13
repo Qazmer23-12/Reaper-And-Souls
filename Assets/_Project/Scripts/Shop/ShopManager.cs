@@ -125,7 +125,7 @@ namespace ReaperAndSouls.Shop
             {
                 if (i < offers.Count && offers[i].IsLocked && !offers[i].IsSold) continue;
 
-                ShopOffer offer = data.CreateRandomOffer();
+                ShopOffer offer = data.CreateRandomOffer(Wave);
                 if (i < offers.Count) offers[i] = offer;
                 else offers.Add(offer);
             }

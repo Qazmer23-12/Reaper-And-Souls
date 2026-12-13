@@ -31,7 +31,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 732bcfd6e0b240daa8a5bbec3a45c01d, type: 2}
   - {fileID: 11400000, guid: ba5346201b9347048567d920d2551724, type: 2}
   weaponOfferChance: 0.35
-  priceGrowthPerWave: 0.1
+  weaponLevelChances:
+  - fromWave: 6
+    level: 2
+    chance: 0.3
+  - fromWave: 12
+    level: 3
+    chance: 0.2
+  priceGrowthPerWave: 0.15
   sellFraction: 0.5
   rerollBaseCost: 2
   rerollCostPerWave: 0.5

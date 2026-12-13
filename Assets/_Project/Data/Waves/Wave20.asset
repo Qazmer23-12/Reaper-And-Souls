@@ -15,7 +15,7 @@ MonoBehaviour:
   duration: 60
   spawnInterval: 0.8
   soulsPerSpawn: 4
-  healthMultiplier: 1
-  damageMultiplier: 1
+  healthMultiplier: 4
+  damageMultiplier: 1.5
   souls: []
   boss: {fileID: 11400000, guid: dda5b1ecf90a4699af09a092d9c5402a, type: 2}

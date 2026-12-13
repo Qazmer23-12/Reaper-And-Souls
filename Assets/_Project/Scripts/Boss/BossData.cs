@@ -21,12 +21,21 @@ namespace ReaperAndSouls.Boss
         [SerializeField, Min(0f)] private float sweepDamageMultiplier = 2f;
         [Tooltip("Seconds from the start of the Swing animation to its strike frame, so the strike lands with the hit.")]
         [SerializeField, Min(0f)] private float sweepAnimationLead = 0.22f;
+        [Tooltip("Swings in one attack; each one after the first re-aims at the player.")]
+        [SerializeField, Min(1)] private int sweepStrikes = 2;
+        [Tooltip("Pause between a hit and the warning of the next swing.")]
+        [SerializeField, Min(0f)] private float sweepFollowUpDelay = 0.35f;
+        [Tooltip("Warning time of the swings after the first.")]
+        [SerializeField, Min(0f)] private float sweepFollowUpWarningTime = 0.55f;
 
         [Header("Summon")]
-        [SerializeField] private EnemyData summonSoul;
+        [Tooltip("Each summoned soul is a random entry of this list.")]
+        [SerializeField] private List<EnemyData> summonSouls = new();
         [SerializeField, Min(0)] private int summonMin = 4;
         [SerializeField, Min(0)] private int summonMax = 6;
         [SerializeField, Min(0.1f)] private float summonCooldown = 8f;
+        [Tooltip("Health multiplier of summoned souls (the boss's own multiplier is not applied); damage uses the boss's.")]
+        [SerializeField, Min(0.1f)] private float summonHealthMultiplier = 1f;
 
         [Header("Dash")]
         [SerializeField, Min(0.1f)] private float dashCooldown = 3f;
@@ -41,6 +50,14 @@ namespace ReaperAndSouls.Boss
         [Tooltip("Distance of the copies from the boss, in units.")]
         [SerializeField, Min(0f)] private float decoySpread = 2.5f;
         [SerializeField, Min(0.1f)] private float decoyCooldown = 9f;
+
+        [Header("Rage")]
+        [Tooltip("Rage starts when health drops to this fraction.")]
+        [SerializeField, Range(0f, 1f)] private float rageBelowHealth = 0.15f;
+        [Tooltip("Percent bonus to attack speed (all attack cooldowns tick faster).")]
+        [SerializeField, Min(0f)] private float rageAttackSpeedBonus = 30f;
+        [Tooltip("Percent bonus to move speed.")]
+        [SerializeField, Min(0f)] private float rageMoveSpeedBonus = 30f;
 
         [Header("Victory burst")]
         [SerializeField, Min(0)] private int burstCount = 40;
@@ -57,10 +74,14 @@ namespace ReaperAndSouls.Boss
         public float SweepWarningTime => sweepWarningTime;
         public float SweepDamageMultiplier => sweepDamageMultiplier;
         public float SweepAnimationLead => sweepAnimationLead;
-        public EnemyData SummonSoul => summonSoul;
+        public int SweepStrikes => sweepStrikes;
+        public float SweepFollowUpDelay => sweepFollowUpDelay;
+        public float SweepFollowUpWarningTime => sweepFollowUpWarningTime;
+        public IReadOnlyList<EnemyData> SummonSouls => summonSouls;
         public int SummonMin => summonMin;
         public int SummonMax => summonMax;
         public float SummonCooldown => summonCooldown;
+        public float SummonHealthMultiplier => summonHealthMultiplier;
         public float DashCooldown => dashCooldown;
         public float DashWarningTime => dashWarningTime;
         public float DashSpeed => dashSpeed;
@@ -69,6 +90,9 @@ namespace ReaperAndSouls.Boss
         public int DecoyCount => decoyCount;
         public float DecoySpread => decoySpread;
         public float DecoyCooldown => decoyCooldown;
+        public float RageBelowHealth => rageBelowHealth;
+        public float RageAttackSpeedMultiplier => 1f + rageAttackSpeedBonus / 100f;
+        public float RageMoveSpeedMultiplier => 1f + rageMoveSpeedBonus / 100f;
         public int BurstCount => burstCount;
         public float BurstSpeedMin => burstSpeedMin;
         public float BurstSpeedMax => burstSpeedMax;

@@ -16,11 +16,14 @@ namespace ReaperAndSouls.Waves
         [SerializeField, Min(0f)] private float shopDelay = 1.5f;
         [Tooltip("How far inside the arena border the boss spawns, in units.")]
         [SerializeField, Min(0f)] private float bossSpawnInset = 3f;
+        [Tooltip("Spawning waits while this many souls (and pending spawn markers) are on the arena.")]
+        [SerializeField, Min(1)] private int maxAliveSouls = 55;
 
         public IReadOnlyList<WaveData> Waves => waves;
         public float SpawnWarningTime => spawnWarningTime;
         public float SpawnEdgeInset => spawnEdgeInset;
         public float ShopDelay => shopDelay;
         public float BossSpawnInset => bossSpawnInset;
+        public int MaxAliveSouls => maxAliveSouls;
     }
 }

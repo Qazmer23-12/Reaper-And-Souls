@@ -18,3 +18,4 @@ MonoBehaviour:
   spawnEdgeInset: 1
   shopDelay: 1.5
   bossSpawnInset: 3
+  maxAliveSouls: 55

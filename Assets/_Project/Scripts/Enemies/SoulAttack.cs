@@ -26,7 +26,7 @@ namespace ReaperAndSouls.Enemies
         {
             if (Soul.Data == null || Soul.IsDying) return;
 
-            cooldownTimer -= Time.deltaTime;
+            cooldownTimer -= Time.deltaTime * Soul.AttackSpeedMultiplier;
             if (cooldownTimer > 0f || status.IsStunned) return;
 
             if (TryAttack()) cooldownTimer = Cooldown;

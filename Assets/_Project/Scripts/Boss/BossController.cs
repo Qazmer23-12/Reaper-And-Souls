@@ -7,7 +7,8 @@ namespace ReaperAndSouls.Boss
 {
     /// <summary>
     /// Phase machine of the Possessed Reaper. Switches the soul data and the enabled attack components
-    /// when health crosses the phase thresholds; on death frees the souls and reports BossDefeated.
+    /// when health crosses the phase thresholds, enters rage at low health (faster attacks and movement);
+    /// on death frees the souls and reports BossDefeated.
     /// </summary>
     [RequireComponent(typeof(Soul), typeof(Health))]
     public class BossController : MonoBehaviour
@@ -20,6 +21,7 @@ namespace ReaperAndSouls.Boss
         private Soul soul;
         private Health health;
         private int phaseIndex = -1;
+        private bool raging;
 
         public BossData Data => data;
 
@@ -32,6 +34,7 @@ namespace ReaperAndSouls.Boss
         private void OnEnable()
         {
             phaseIndex = -1;
+            raging = false;
             foreach (PhaseBehaviours phase in phaseBehaviours) phase.SetEnabled(false);
             health.Changed += OnHealthChanged;
             health.Died += OnDied;
@@ -49,6 +52,14 @@ namespace ReaperAndSouls.Boss
             GameEvents.RaiseBossHealthChanged(current, max);
             int target = data.GetPhaseIndex(current / max);
             if (target > phaseIndex) EnterPhase(target);
+            if (!raging && current > 0f && current / max <= data.RageBelowHealth) EnterRage();
+        }
+
+        private void EnterRage()
+        {
+            raging = true;
+            soul.AttackSpeedMultiplier = data.RageAttackSpeedMultiplier;
+            soul.MoveSpeedMultiplier = data.RageMoveSpeedMultiplier;
         }
 
         private void EnterPhase(int index)

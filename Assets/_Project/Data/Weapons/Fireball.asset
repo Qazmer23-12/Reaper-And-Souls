@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Purple Fireball
   icon: {fileID: 21300408, guid: 7c2d9e4f1a6b4c3d8e5f0a1b2c3d4e5f, type: 3}
   prefab: {fileID: -4780401402117846372, guid: 26c18204d2950f04b8a93345a3469aa5, type: 3}
-  basePrice: 18
+  basePrice: 16
   attackSound:
     clips:
     - {fileID: 8300000, guid: 9b624d9b42ece214b87405646369bf6d, type: 3}
@@ -25,7 +25,7 @@ MonoBehaviour:
   damage: 10
   cooldown: 1.8
   range: 7
-  damageGrowthPerLevel: 0.5
+  damageGrowthPerLevel: 0.8
   cooldownReductionPerLevel: 0.1
   projectile: {fileID: 1776655333519423325, guid: 9c141361c464d8c45a5b9fb648b7e6a9, type: 3}
   projectileSpeed: 9

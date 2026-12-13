@@ -21,10 +21,10 @@ MonoBehaviour:
     volume: 0.3
     pitchVariation: 0.1
     minInterval: 0.05
-  damage: 2
+  damage: 3
   cooldown: 0.5
-  range: 2
-  damageGrowthPerLevel: 0.5
+  range: 2.5
+  damageGrowthPerLevel: 0.8
   cooldownReductionPerLevel: 0.1
   projectile: {fileID: 0}
   projectileSpeed: 0

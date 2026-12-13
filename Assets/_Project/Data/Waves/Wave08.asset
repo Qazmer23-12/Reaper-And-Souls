@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Wave08
   m_EditorClassIdentifier: 
   duration: 35
-  spawnInterval: 1.56
+  spawnInterval: 1.94
   soulsPerSpawn: 2
   healthMultiplier: 1.84
   damageMultiplier: 1.56

@@ -32,6 +32,6 @@ MonoBehaviour:
   projectilesPerShot: 1
   spreadAngle: 0
   splitInto: {fileID: 11400000, guid: 6b3a679d4faa460ea812172d764d47e1, type: 2}
-  splitCount: 3
+  splitCount: 2
   phaseInterval: 4
   phaseDuration: 1.5

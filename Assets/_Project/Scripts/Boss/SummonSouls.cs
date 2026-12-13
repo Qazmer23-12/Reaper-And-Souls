@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ReaperAndSouls.Boss
 {
-    /// <summary>Calls a group of souls around the boss.</summary>
+    /// <summary>Calls a group of souls around the boss, each of a random type from BossData.SummonSouls.</summary>
     [RequireComponent(typeof(BossController))]
     public class SummonSouls : SoulAttack
     {
@@ -19,7 +19,7 @@ namespace ReaperAndSouls.Boss
 
         protected override bool TryAttack()
         {
-            if (boss.SummonSoul == null) return false;
+            if (boss.SummonSouls.Count == 0) return false;
 
             int count = Random.Range(boss.SummonMin, boss.SummonMax + 1);
             Vector2 center = Soul.Center;
@@ -28,7 +28,8 @@ namespace ReaperAndSouls.Boss
             {
                 float angle = 360f * i / count * Mathf.Deg2Rad;
                 Vector2 position = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
-                Soul.Spawn(boss.SummonSoul, position, Soul.HealthMultiplier, Soul.DamageMultiplier);
+                EnemyData type = boss.SummonSouls[Random.Range(0, boss.SummonSouls.Count)];
+                if (type != null) Soul.Spawn(type, position, boss.SummonHealthMultiplier, Soul.DamageMultiplier);
             }
             return true;
         }

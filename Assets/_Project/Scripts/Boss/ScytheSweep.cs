@@ -7,13 +7,17 @@ using UnityEngine;
 
 namespace ReaperAndSouls.Boss
 {
-    /// <summary>Huge scythe swing: shows the hit zone, then damages the player if still inside it.</summary>
+    /// <summary>
+    /// Huge scythe swing: shows the hit zone, then damages the player if still inside it.
+    /// One attack makes BossData.SweepStrikes swings; the later ones re-aim at the player.
+    /// </summary>
     [RequireComponent(typeof(BossController))]
     public class ScytheSweep : SoulAttack
     {
         [SerializeField] private AttackShape zone;
 
         private BossData boss;
+        private bool sweeping;
 
         /// <summary>Raised when the warning appears: direction of the swing and seconds until the hit.</summary>
         public event Action<Vector2, float> SweepStarted;
@@ -26,28 +30,41 @@ namespace ReaperAndSouls.Boss
             boss = GetComponent<BossController>().Data;
         }
 
-        private void OnDisable() => StopAllCoroutines();
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            sweeping = false;
+        }
 
         protected override bool TryAttack()
         {
-            if (!PlayerLocator.Exists) return false;
-            Vector2 toPlayer = PlayerLocator.Position - Soul.Center;
-            if (toPlayer.magnitude > boss.SweepRange) return false;
+            if (sweeping || !PlayerLocator.Exists) return false;
+            if ((PlayerLocator.Position - Soul.Center).magnitude > boss.SweepRange) return false;
 
-            StartCoroutine(Sweep(Soul.Center, toPlayer.normalized));
+            StartCoroutine(Sweep());
             return true;
         }
 
-        private IEnumerator Sweep(Vector2 origin, Vector2 direction)
+        private IEnumerator Sweep()
         {
-            zone.DrawArc(origin, boss.SweepRange, direction, boss.SweepArc, boss.SweepWarningTime);
-            SweepStarted?.Invoke(direction, boss.SweepWarningTime);
-            yield return new WaitForSeconds(boss.SweepWarningTime);
+            sweeping = true;
+            for (int strike = 0; strike < boss.SweepStrikes && PlayerLocator.Exists && !Soul.IsDying; strike++)
+            {
+                if (strike > 0) yield return new WaitForSeconds(boss.SweepFollowUpDelay);
+                float warning = strike == 0 ? boss.SweepWarningTime : boss.SweepFollowUpWarningTime;
+                Vector2 origin = Soul.Center;
+                Vector2 direction = (PlayerLocator.Position - origin).normalized;
 
-            if (!PlayerLocator.TryGetDamageable(out IDamageable player)) yield break;
-            Vector2 toPlayer = PlayerLocator.Position - origin;
-            if (toPlayer.magnitude <= boss.SweepRange && Vector2.Angle(direction, toPlayer) <= boss.SweepArc * 0.5f)
-                player.TakeDamage(Soul.Damage * boss.SweepDamageMultiplier, false);
+                zone.DrawArc(origin, boss.SweepRange, direction, boss.SweepArc, warning);
+                SweepStarted?.Invoke(direction, warning);
+                yield return new WaitForSeconds(warning);
+
+                if (!PlayerLocator.TryGetDamageable(out IDamageable player)) break;
+                Vector2 toPlayer = PlayerLocator.Position - origin;
+                if (toPlayer.magnitude <= boss.SweepRange && Vector2.Angle(direction, toPlayer) <= boss.SweepArc * 0.5f)
+                    player.TakeDamage(Soul.Damage * boss.SweepDamageMultiplier, false);
+            }
+            sweeping = false;
         }
     }
 }

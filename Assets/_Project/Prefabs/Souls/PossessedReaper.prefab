@@ -600,6 +600,7 @@ MonoBehaviour:
   - behaviours:
     - {fileID: 3705423678751790817}
     - {fileID: 6040301474255697501}
+    - {fileID: 4206149922076048979}
   burstParticle: {fileID: 8217494046032055219, guid: 970f8c53c4fc0a94ca30c4a9b2aeebc9, type: 3}
 --- !u!114 &5258792541289989933
 MonoBehaviour:
