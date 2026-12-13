@@ -18,7 +18,9 @@ Aseprite files in `Assets/_Project/Art` (`.ase`). Import: PPU 16, Filter Point, 
 | [x] | UI_Icons | 7 x 16x16 | - | Center | PNG strip `UI_Icons.png`, hand-sliced: UI_Heart, UI_Wisp (HUD, shop via Game.uss), UI_LongScythe, UI_ThrowingScythe, UI_Fireball, UI_Chain, UI_Lamp (WeaponData Icon) |
 | [x] | GameIcon | 32x32 (PNG 256x256, x8) | - | - | Application icon, set by Tools → Apply Release Settings |
 
-All sprites are done (art pass finished before stage 8).
+All sprites are done (art pass finished before stage 8). Released in version 1.0.
+
+itch.io cover: source `Docs/itch/Cover.aseprite` (126x100), exported as `Docs/itch/Cover.png` (630x500, x5). It lives outside `Assets`, so Unity does not import it.
 
 ## PNG strips (when the Aseprite Importer is not used)
 
